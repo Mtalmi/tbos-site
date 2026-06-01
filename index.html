@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TBOS — The Backbone Operating System</title>
+<meta name="description" content="TBOS — a multi-tenant operating system for industrial operations. Concrete · Security · Agriculture · Logistics · Pharma." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg: #080b11; --bg2: #0d121b; --ink: #f1f5f9; --muted: #94a3b8; --teal: #2dd4bf; --line: rgba(148,163,184,0.16); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { font-family: 'Inter', -apple-system, system-ui, sans-serif; background: radial-gradient(1200px 600px at 50% -10%, rgba(45,212,191,0.10), transparent 60%), linear-gradient(180deg, var(--bg2), var(--bg)); color: var(--ink); min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 40px 24px; -webkit-font-smoothing: antialiased; }
+  .wrap { width: 100%; max-width: 760px; text-align: center; }
+  .badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--teal); border: 1px solid rgba(45,212,191,0.35); border-radius: 999px; padding: 7px 16px; margin-bottom: 40px; }
+  .wordmark { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: clamp(64px, 16vw, 140px); letter-spacing: 0.04em; line-height: 0.95; background: linear-gradient(180deg, #ffffff, #cbd5e1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .subtitle { margin-top: 18px; font-size: clamp(18px, 3.4vw, 26px); font-weight: 600; color: var(--teal); letter-spacing: 0.01em; }
+  .tagline { margin-top: 18px; font-size: clamp(15px, 2.4vw, 18px); color: var(--muted); line-height: 1.6; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .divider { width: 88px; height: 2px; margin: 38px auto; background: linear-gradient(90deg, transparent, var(--teal), transparent); }
+  .verticals { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin-bottom: 44px; }
+  .vertical { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #cbd5e1; border: 1px solid var(--line); background: rgba(255,255,255,0.02); border-radius: 8px; padding: 9px 14px; }
+  .contact { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink); text-decoration: none; border: 1px solid rgba(45,212,191,0.30); border-radius: 10px; padding: 13px 22px; transition: background 0.2s ease, border-color 0.2s ease; }
+  .contact:hover { background: rgba(45,212,191,0.08); border-color: rgba(45,212,191,0.6); }
+  .contact .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(45,212,191,0.15); }
+  .footer { margin-top: 56px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #64748b; }
+  .footer a { color: var(--teal); text-decoration: none; }
+  @media (max-width: 480px) { .badge { margin-bottom: 28px; } .footer { margin-top: 40px; } }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="badge">Launching Soon</div>
+    <div class="wordmark">TBOS</div>
+    <div class="subtitle">The Backbone Operating System</div>
+    <p class="tagline">A multi-tenant operating system for industrial operations — one platform, built to run the work.</p>
+    <div class="divider"></div>
+    <div class="verticals">
+      <span class="vertical">Concrete</span>
+      <span class="vertical">Security</span>
+      <span class="vertical">Agriculture</span>
+      <span class="vertical">Logistics</span>
+      <span class="vertical">Pharma</span>
+    </div>
+    <a class="contact" href="mailto:contact@tbos.pro"><span class="dot"></span>contact@tbos.pro</a>
+    <div class="footer"><a href="https://tbos.pro">tbos.pro</a></div>
+  </main>
+</body>
+</html>
