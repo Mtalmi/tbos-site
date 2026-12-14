@@ -32,7 +32,7 @@
   chapters: [
     {r:'Commandes', photo:'media/ch1-cab', alt:'Cabine de toupie au départ de la centrale, téléphone et bon de livraison sur le tableau de bord', t:'Commandes et BL', h:'Plus aucun BL oublié.', p:'Chaque commande devient un bon de livraison, chaque BL devient une facture. Les BL non facturés restent signalés jusqu\'au bout.', l:['Devis, commandes et BL liés','BL du jour sur téléphone','Alerte sur chaque BL non facturé'],
      pane:`<div class="ph"><b>Bons de livraison</b><span>Aujourd'hui, démo</span></div>
-     <div class="kp"><div><small>BL livrés</small><b data-c="44">0</b></div><div><small>m³ livrés</small><b data-c="352">0</b></div><div><small>À facturer</small><b data-c="3">0</b></div></div>
+     <div class="kp"><div><small>BL livrés</small><b data-c="14">0</b></div><div><small>m³ livrés</small><b data-c="110">0</b></div><div><small>À facturer</small><b data-c="3">0</b></div></div>
      <div class="tb"><div><span>BL</span><span>Client</span><span>m³</span><span>Statut</span></div>
      <div class="hl"><span class="m">BL-0974</span><span>Alpha BTP</span><span class="m">8</span><span><span class="tag g">Facturé</span></span></div>
      <div><span class="m">BL-0975</span><span>Bêta Construction</span><span class="m">10</span><span><span class="tag g">Facturé</span></span></div>

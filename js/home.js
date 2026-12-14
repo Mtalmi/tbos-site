@@ -166,11 +166,11 @@ if (RM || SAVE_DATA || !H.video) {
   vid.remove();
   snd.hidden = RM;            // with data saver the button still pauses the animations
   if (!RM) snd.addEventListener('click', () => { const on = DOC.classList.toggle('still'); paused = on; if (on) finalState(); setSnd(!on); });
-  setSnd(!RM);
+  setSnd(!RM); snd.classList.add('in');
 } else {
   vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.loop = true;
   const tryPlay = () => { if (!wantPlay || !vid.src || !vid.paused) return; vid.muted = true; const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); };
-  vid.addEventListener('playing', () => { vid.classList.add('on'); setSnd(true); });
+  vid.addEventListener('playing', () => { vid.classList.add('on'); snd.classList.add('in'); setSnd(true); });
   vid.addEventListener('pause', () => setSnd(false));
   vid.addEventListener('canplay', tryPlay);
   vid.addEventListener('error', () => { vid.remove(); });

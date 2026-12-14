@@ -110,7 +110,7 @@ p{margin:0}
 @supports (animation-timeline:scroll()){.spb i{animation:spb linear both;animation-timeline:scroll(root)}}
 @keyframes spb{to{transform:scaleX(1)}}
 @media(max-width:900px){.links,.nav .lg{display:none}}
-@media(max-width:760px){.nav .btn{display:none}}
+@media(max-width:760px){.nav .btn{min-height:38px;padding:0 14px;font-size:14px}}
 
 /* hero */
 .hero{position:relative;min-height:min(calc(100svh - 68px),860px);padding:72px 0 44px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
@@ -183,10 +183,12 @@ p{margin:0}
 .rep:focus-visible{outline:2px solid var(--au2);outline-offset:2px;border-radius:4px}
 .snd{position:absolute;right:max(24px,calc((100vw - 1240px)/2 + 24px));bottom:6px;z-index:2;font:500 12px var(--mono);color:#C2C7CD;background:rgba(16,18,21,.66);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 13px;cursor:pointer}
 .snd:hover{color:var(--iv)}
+.js .snd{opacity:0;transition:opacity .6s var(--ease)}
+.js .snd.in{opacity:1}
 @media(max-width:980px){
   .hero{min-height:calc(92svh - 68px);padding:96px 0 36px}
   .hv:after{background:linear-gradient(180deg,rgba(11,12,14,.42) 0%,rgba(11,12,14,.6) 48%,rgba(16,18,21,.96) 80%,rgba(16,18,21,1) 100%)}
-  .snd{right:16px;bottom:auto;top:80px}
+  .snd{right:16px;bottom:auto;top:96px}
 }
 
 /* trust strip */
@@ -212,7 +214,7 @@ p{margin:0}
 .light .eye{color:var(--au-d)}
 .ctr{justify-content:center;text-align:center}
 .h2 .s{display:inline}
-@media(min-width:981px){.h2[data-lines] .s{display:block}}
+.h2[data-lines] .s{display:block}
 .h2{font-size:clamp(34px,4.2vw,56px);font-weight:800;letter-spacing:-.03em;max-width:860px}
 .sub{font-size:18px;color:var(--mu);max-width:620px;margin-top:18px}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -232,7 +234,8 @@ p{margin:0}
 .qs button.on{color:var(--iv);border-color:rgba(228,172,47,.6);background:rgba(228,172,47,.07)}
 .qs button.on:before{transform:none}
 .qs button:focus-visible{outline:2px solid var(--au2);outline-offset:2px}
-.trust-line{margin-top:22px;font-size:15px;color:var(--mu);padding:16px 18px;background:var(--g2);border-radius:12px}
+.ask>div:first-child{align-self:stretch;display:flex;flex-direction:column}
+.trust-line{margin-top:auto;font-size:15px;color:var(--mu);padding:16px 18px;background:var(--g2);border-radius:12px}
 .trust-line b{color:var(--iv)}
 .term{position:relative;background:linear-gradient(180deg,#1B1F24,#141619);border:1px solid var(--ln);border-radius:22px;padding:22px;box-shadow:0 40px 120px -50px rgba(228,172,47,.35)}
 .term:before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(140deg,rgba(228,172,47,.55),transparent 40%,transparent 60%,rgba(228,172,47,.25));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
@@ -263,7 +266,8 @@ p{margin:0}
 .note{font-size:12px;color:var(--mu);margin-top:12px}
 @media(max-width:980px){
   .ask{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:36px}
-  .term{order:-1}
+  .trust-line{display:none}
+  .qs{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
   .qs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -24px;padding-left:24px;padding-right:24px;scrollbar-width:none}
   .qs::-webkit-scrollbar{display:none}
   .qs button{flex:none;max-width:78vw;scroll-snap-align:start;white-space:normal;font-size:15px}
@@ -415,7 +419,7 @@ p{margin:0}
 .seats span{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#C2C7CD;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:7px 14px}
 .seats span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--au)}
 .plans{display:flex;flex-direction:column;gap:12px}
-.plans .plan{flex:1}
+.plans{justify-content:space-between}
 .plan{background:#F7F5F0;border:1px solid var(--cc2);border-radius:18px;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;transition:transform .5s var(--ease),box-shadow .5s,border-color .4s}
 .plan:hover{transform:translateY(-3px);border-color:#C9C3B6;box-shadow:0 24px 50px -30px rgba(20,22,26,.4)}
 .plan h3{font-size:20px;letter-spacing:-.01em}
@@ -600,7 +604,7 @@ footer a:hover{color:var(--iv)}
     <p class="sub rv" id="tsub">Cinq moments de la journée, un seul logiciel. Faites défiler.</p>
     <div class="tour">
       <!--pre:chaps--><div id="chaps"><article class="chap" data-i="0"><figure class="shot"><img src="media/ch1-cab-1024.webp" srcset="media/ch1-cab-640.webp 640w, media/ch1-cab-1024.webp 1024w" sizes="(max-width:980px) 92vw, 460px" width="1024" height="576" alt="Cabine de toupie au départ de la centrale, téléphone et bon de livraison sur le tableau de bord" loading="lazy" decoding="async"></figure><p class="n">01 · Commandes et BL</p><h3>Plus aucun BL oublié.</h3><p>Chaque commande devient un bon de livraison, chaque BL devient une facture. Les BL non facturés restent signalés jusqu'au bout.</p><ul><li>Devis, commandes et BL liés</li><li>BL du jour sur téléphone</li><li>Alerte sur chaque BL non facturé</li></ul><div class="mob" aria-hidden="true"><div class="screen"><div class="pane" data-i="0"><div class="ph"><b>Bons de livraison</b><span>Aujourd'hui, démo</span></div>
-     <div class="kp"><div><small>BL livrés</small><b data-c="44">0</b></div><div><small>m³ livrés</small><b data-c="352">0</b></div><div><small>À facturer</small><b data-c="3">0</b></div></div>
+     <div class="kp"><div><small>BL livrés</small><b data-c="14">0</b></div><div><small>m³ livrés</small><b data-c="110">0</b></div><div><small>À facturer</small><b data-c="3">0</b></div></div>
      <div class="tb"><div><span>BL</span><span>Client</span><span>m³</span><span>Statut</span></div>
      <div class="hl"><span class="m">BL-0974</span><span>Alpha BTP</span><span class="m">8</span><span><span class="tag g">Facturé</span></span></div>
      <div><span class="m">BL-0975</span><span>Bêta Construction</span><span class="m">10</span><span><span class="tag g">Facturé</span></span></div>
@@ -621,7 +625,7 @@ footer a:hover{color:var(--iv)}
       <div class="pin" aria-hidden="true">
         <!--pre:rail--><div class="rail" id="rail"><button type="button" data-i="0" tabindex="-1"><i></i><span>Commandes</span></button><button type="button" data-i="1" tabindex="-1"><i></i><span>Silos</span></button><button type="button" data-i="2" tabindex="-1"><i></i><span>Factures</span></button><button type="button" data-i="3" tabindex="-1"><i></i><span>Relances</span></button><button type="button" data-i="4" tabindex="-1"><i></i><span>Trésorerie</span></button></div><!--/pre:rail-->
         <!--pre:screen--><div class="screen" id="screen"><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><b>TBOS</b><span class="tn">Centrale démo, Rabat</span></div><div class="side"><i></i><i></i><i></i><i></i><i></i></div><div class="pane" data-i="0"><div class="ph"><b>Bons de livraison</b><span>Aujourd'hui, démo</span></div>
-     <div class="kp"><div><small>BL livrés</small><b data-c="44">0</b></div><div><small>m³ livrés</small><b data-c="352">0</b></div><div><small>À facturer</small><b data-c="3">0</b></div></div>
+     <div class="kp"><div><small>BL livrés</small><b data-c="14">0</b></div><div><small>m³ livrés</small><b data-c="110">0</b></div><div><small>À facturer</small><b data-c="3">0</b></div></div>
      <div class="tb"><div><span>BL</span><span>Client</span><span>m³</span><span>Statut</span></div>
      <div class="hl"><span class="m">BL-0974</span><span>Alpha BTP</span><span class="m">8</span><span><span class="tag g">Facturé</span></span></div>
      <div><span class="m">BL-0975</span><span>Bêta Construction</span><span class="m">10</span><span><span class="tag g">Facturé</span></span></div>
