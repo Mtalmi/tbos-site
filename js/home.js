@@ -46,7 +46,7 @@ const B = {
   steps: () => H.steps.map(x => `<div class="st"><small>${x[0]}</small><b>${x[1]}</b><em>${x[2]}</em></div>`).join(''),
   qs: () => QA.map((x,i) => `<button type="button" data-i="${i}">${x.q}</button>`).join(''),
   chaps: () => CH.map((c,i) => `<article class="chap" data-i="${i}">${c.photo ? `<figure class="shot">${pic(c.photo, c.alt, '(max-width:980px) 92vw, 460px')}</figure>` : ''}<p class="n">${String(i+1).padStart(2,'0')} · ${c.t}</p><h3>${c.h}</h3><p>${c.p}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="mob" aria-hidden="true"><div class="screen"><div class="pane" data-i="${i}">${c.pane}</div></div></div></article>`).join(''),
-  rail: () => CH.map((c,i) => `<button type="button" data-i="${i}" tabindex="-1"><i></i><span>${c.t}</span></button>`).join(''),
+  rail: () => CH.map((c,i) => `<button type="button" data-i="${i}" tabindex="-1"><i></i><span>${c.r || c.t}</span></button>`).join(''),
   screen: () => `<div class="chrome"><span class="dots"><i></i><i></i><i></i></span><b>TBOS</b><span class="tn">${esc(S.tenant || 'Centrale démo')}</span></div><div class="side">${CH.map(() => '<i></i>').join('')}</div>` + CH.map((c,i) => `<div class="pane" data-i="${i}">${c.pane}</div>`).join(''),
   faq: () => (S.faq || []).map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')
 };
@@ -67,7 +67,7 @@ const split = (el, step) => {
   if (!el || el.dataset.split) return; el.dataset.split = 1;
   const text = el.textContent.trim(); el.setAttribute('aria-label', text);
   /* the hero headline keeps one sentence per line; titles keep their natural wrap */
-  const parts = el.id === 'h1' ? text.split(/(?<=[.!?])\s+/) : [text];
+  const parts = (el.id === 'h1' || el.dataset.lines) ? text.split(/(?<=[.!?])\s+/) : [text];
   let i = 0;
   el.innerHTML = parts.map(pt => `<span class="s" aria-hidden="true">` + pt.split(/\s+/).map(w => `<span class="w"><span style="transition-delay:${(i++)*step}ms">${esc(w)}</span></span>`).join(' ') + `</span>`).join(' ');
 };
@@ -209,7 +209,7 @@ if (QA.length) {
     think.classList.remove('in'); typed.textContent = '';
     const had = ans.classList.contains('in');
     ans.classList.remove('in'); if (had && !RM) ans.classList.add('out');
-    tmr.push(later(() => { ans.classList.remove('out'); ans.innerHTML = ''; }, had && !RM ? 200 : 0));
+    if (had && !RM) tmr.push(later(() => { ans.classList.remove('out'); ans.innerHTML = ''; }, 200)); else { ans.classList.remove('out'); ans.innerHTML = ''; }
     const done = () => {
       think.classList.remove('in');
       ans.innerHTML = `<p>${x.a}</p><div class="chart">${x.rows.map(r => `<div class="row${r[2]?' hi':''}"><span>${r[0]}</span><div class="tr"><div class="fi" data-w="${r[1]/max}"></div></div><span class="v">${fmt(r[1])}${x.unit}</span></div>`).join('')}</div><div class="src">${x.src.map(s => `<span>${s}</span>`).join('')}</div>`;

@@ -81,6 +81,7 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--au2);outline-offset:3px}
 .b-au:focus-visible{outline-color:var(--iv)}
 .light :focus-visible,.light .b-au:focus-visible{outline-color:var(--ink)}
+.light .fond :focus-visible,.light .fond .b-au:focus-visible{outline-color:var(--iv)}
 .b-au{background:var(--au);color:#15130D;box-shadow:0 10px 34px -12px rgba(228,172,47,.75)}
 .b-au:hover{background:var(--au2);box-shadow:0 16px 44px -14px rgba(228,172,47,.9)}
 .b-au:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
@@ -128,13 +129,13 @@ p{margin:0}
  linear-gradient(90deg,rgba(11,12,14,.92) 0%,rgba(11,12,14,.74) 38%,rgba(11,12,14,.2) 70%,rgba(11,12,14,.38) 100%),
  linear-gradient(0deg,rgba(16,18,21,1) 0%,rgba(16,18,21,0) 34%),
  linear-gradient(180deg,rgba(11,12,14,.55) 0%,rgba(11,12,14,0) 22%)}
-.hgrid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end}
+.hgrid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px 72px;align-items:end}
 @media(max-width:980px){.hgrid{grid-template-columns:minmax(0,1fr);gap:36px}}
 .kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mu);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 14px 6px 8px;background:rgba(16,18,21,.45)}
 .kick b{background:rgba(228,172,47,.16);color:var(--au2);font-weight:600;font-size:12px;border-radius:999px;padding:3px 9px}
 .h1 .s{display:block}
 @media(min-width:1100px){.h1 .s{white-space:nowrap}.h1{position:relative;z-index:2}}
-.h1{font-size:clamp(40px,min(4.6vw,7vh),66px);font-weight:800;margin:22px 0 22px;letter-spacing:-.035em;line-height:1}
+.h1{font-size:clamp(40px,min(4.2vw,6.4vh),60px);font-weight:800;margin:22px 0 22px;letter-spacing:-.035em;line-height:1}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .w>span{display:inline-block}
 .js .h1 .w>span{transform:translateY(108%);transition:transform 1.1s var(--ease)}
@@ -143,7 +144,7 @@ p{margin:0}
 .ready .hfade{opacity:1;transform:none}
 .lead{font-size:clamp(17px,1.5vw,20px);color:#D2D6DB;max-width:560px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 24px}
-.chips{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#C2C7CD}
+.chips{display:flex;flex-wrap:wrap;max-width:520px;gap:8px 18px;font-size:14px;color:#C2C7CD}
 .chips span{display:inline-flex;align-items:center;gap:8px}
 .chips span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
 .orig{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:var(--mu)}
@@ -180,7 +181,7 @@ p{margin:0}
 .rep.in{opacity:1}
 .rep:hover{color:var(--iv)}
 .rep:focus-visible{outline:2px solid var(--au2);outline-offset:2px;border-radius:4px}
-.snd{position:absolute;right:max(24px,calc((100vw - 1240px)/2 + 24px));bottom:16px;z-index:2;font:500 12px var(--mono);color:#C2C7CD;background:rgba(16,18,21,.66);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 13px;cursor:pointer}
+.snd{position:absolute;right:max(24px,calc((100vw - 1240px)/2 + 24px));bottom:6px;z-index:2;font:500 12px var(--mono);color:#C2C7CD;background:rgba(16,18,21,.66);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 13px;cursor:pointer}
 .snd:hover{color:var(--iv)}
 @media(max-width:980px){
   .hero{min-height:calc(92svh - 68px);padding:96px 0 36px}
@@ -210,6 +211,8 @@ p{margin:0}
 .eye:before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor;flex:none}
 .light .eye{color:var(--au-d)}
 .ctr{justify-content:center;text-align:center}
+.h2 .s{display:inline}
+@media(min-width:981px){.h2[data-lines] .s{display:block}}
 .h2{font-size:clamp(34px,4.2vw,56px);font-weight:800;letter-spacing:-.03em;max-width:860px}
 .sub{font-size:18px;color:var(--mu);max-width:620px;margin-top:18px}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -243,7 +246,7 @@ p{margin:0}
 .think i{width:7px;height:7px;border-radius:50%;background:var(--au);animation:th 1s var(--ease) infinite}
 .think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
 @keyframes th{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
-.ans{margin-top:18px;min-height:332px;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.ans{margin-top:18px;min-height:300px;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
 .ans.in{opacity:1;transform:none}
 .ans.out{opacity:0;transform:translateY(-6px);transition:opacity .2s var(--ease-in),transform .2s var(--ease-in)}
 .ans.in{opacity:1;transform:none}
@@ -265,7 +268,8 @@ p{margin:0}
   .qs::-webkit-scrollbar{display:none}
   .qs button{flex:none;max-width:78vw;scroll-snap-align:start;white-space:normal;font-size:15px}
   .qs button:hover{transform:none}
-  .ans{min-height:0}
+  .ans{min-height:400px}
+  .bar{min-height:80px}
 }
 @media(max-width:560px){.row{grid-template-columns:1fr 78px;row-gap:4px}.row .tr{grid-column:1/-1;grid-row:2}}
 
@@ -358,7 +362,8 @@ p{margin:0}
 .lines .tot{border-top:1px solid var(--cc2);margin-top:6px;padding-top:10px;font-weight:700;font-size:15px}
 .phone{width:min(330px,72%);margin:0 auto;height:100%;max-height:100%;border:1px solid #3A4047;border-radius:30px;padding:14px;background:#0B0D10;display:flex;flex-direction:column}
 .phone .bar2{font-size:13px;font-weight:600;padding:4px 6px 10px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between}
-.msgs{flex:1;display:flex;flex-direction:column;gap:8px;padding-top:12px;overflow:hidden}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding-top:12px;overflow:hidden}
+.pin .pane[data-i="3"]{padding-block:12px}
 .bub{max-width:86%;font-size:13px;line-height:1.45;padding:8px 11px;border-radius:12px;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .bub.in{opacity:1;transform:none}
 .bub.a{background:#22272D;align-self:flex-start;border-top-left-radius:4px}
@@ -372,7 +377,7 @@ p{margin:0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend span:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--au)}
 .legend span.x:before{background:#5E636B}
-@media(max-width:560px){.trust .wrap{grid-template-columns:1fr}.trust .t{border-top:1px solid var(--ln)!important;padding:16px 0}.trust .t:first-child{border-top:0!important}.hero .ctas .btn{flex:1 1 100%;justify-content:center}.chips span:nth-child(n+3){display:none}#hkick{display:none}.st{padding:10px 10px 10px 36px}.st:before{left:10px}.st:after{left:16px}.st b{white-space:normal;font-size:13.5px;line-height:1.3}.plan{flex-wrap:nowrap;align-items:flex-start;padding:18px}.plan>div:first-child{flex:1}.kick{padding-right:8px}.inv .hd{flex-direction:column}.inv .hd div:last-child{text-align:left!important}.chk{grid-template-columns:repeat(2,minmax(0,1fr))}.kp b{font-size:17px}.pane{padding:18px}}
+@media(max-width:560px){.h1{font-size:clamp(32px,9.4vw,40px)}.h1 .s{text-wrap:balance}.stage .top span:last-child{display:none}.st em{white-space:nowrap;font-size:12px}.st:nth-child(3) em{white-space:normal}.trust .wrap{grid-template-columns:1fr}.trust .t{border-top:1px solid var(--ln)!important;padding:16px 0}.trust .t:first-child{border-top:0!important}.hero .ctas .btn{flex:1 1 100%;justify-content:center}.chips span:nth-child(n+3){display:none}#hkick{display:none}.st{padding:10px 10px 10px 36px}.st:before{left:10px}.st:after{left:16px}.st b{white-space:normal;font-size:13.5px;line-height:1.3}.plan{flex-wrap:nowrap;align-items:flex-start;padding:18px}.plan>div:first-child{flex:1}.kick{padding-right:8px}.inv .hd{flex-direction:column}.inv .hd div:last-child{text-align:left!important}.chk{grid-template-columns:repeat(2,minmax(0,1fr))}.kp b{font-size:17px}.pane{padding:18px}}
 @media(max-width:420px){.tb div{grid-template-columns:1.1fr 1.4fr .9fr}.tb div>span:nth-child(3){display:none}}
 
 /* steps */
@@ -425,7 +430,7 @@ p{margin:0}
 .quote{font:700 clamp(28px,3.2vw,44px)/1.12 var(--disp);letter-spacing:-.02em}
 .quote em{font-style:normal;color:var(--mu)}
 .story p:not(.quote):not(.eye){color:var(--mu);font-size:17px;margin-top:16px}
-.map{position:relative;aspect-ratio:1.3;border:1px solid var(--ln);border-radius:22px;background:var(--g2);overflow:hidden}
+.map{position:relative;aspect-ratio:1.45;border:1px solid var(--ln);border-radius:22px;background:var(--g2);overflow:hidden}
 .map svg{width:100%;height:100%}
 .maplab{position:absolute;left:18px;right:18px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--mu)}
 .maplab span{display:inline-flex;align-items:center;gap:8px}
@@ -570,11 +575,11 @@ footer a:hover{color:var(--iv)}
 
 <section class="sec" id="ia" aria-labelledby="ia-h">
   <div class="wrap">
-    <h2 class="h2 rv" id="ia-h">Posez votre question. TBOS répond avec vos chiffres.</h2>
+    <h2 class="h2 rv" id="ia-h" data-lines="1">Posez votre question. TBOS répond avec vos chiffres.</h2>
     <p class="sub rv">Plus besoin d'ouvrir trois écrans et un fichier Excel. Une phrase suffit, en français.</p>
     <div class="ask">
       <div class="rv">
-        <!--pre:qs--><div class="qs" id="qs" role="group" aria-label="Questions d'exemple"><button type="button" data-i="0">Quel client me doit le plus ce mois-ci ?</button><button type="button" data-i="1">Combien de m³ livrés cette semaine ?</button><button type="button" data-i="2">Quel est le niveau du silo ciment ?</button></div><!--/pre:qs-->
+        <!--pre:qs--><div class="qs" id="qs" role="group" aria-label="Questions d'exemple"><button type="button" data-i="0">Quel client me doit le plus ce mois-ci ?</button><button type="button" data-i="1">Combien de m³ livrés cette semaine ?</button><button type="button" data-i="2">Où en sont mes silos ?</button></div><!--/pre:qs-->
         <p class="trust-line"><b>TBOS prépare, vous décidez.</b> Chaque réponse renvoie aux BL et aux factures concernés.</p>
       </div>
       <div class="term rv">
@@ -607,14 +612,14 @@ footer a:hover{color:var(--iv)}
      <div class="chk"><span>ICE</span><span>IF</span><span>RC</span><span>TP</span></div></div></div></div></div></article><article class="chap" data-i="3"><figure class="shot"><img src="media/ch4-whatsapp-1024.webp" srcset="media/ch4-whatsapp-640.webp 640w, media/ch4-whatsapp-1024.webp 1024w" sizes="(max-width:980px) 92vw, 460px" width="1024" height="576" alt="Main d'un chauffeur tenant un téléphone avec une conversation WhatsApp" loading="lazy" decoding="async"></figure><p class="n">04 · Relances et WhatsApp</p><h3>Les impayés relancés tout seuls.</h3><p>Relances à 7, 21 et 45 jours, au nom de votre société. Les chauffeurs écrivent sur WhatsApp, même en darija, et TBOS rattache leur message au bon BL.</p><ul><li>Relances automatiques par étapes</li><li>Messages chauffeurs rattachés aux BL</li><li>BL et factures envoyés sur WhatsApp</li></ul><div class="mob" aria-hidden="true"><div class="screen"><div class="pane" data-i="3"><div class="phone"><div class="bar2"><span>WhatsApp, TBOS</span><span style="color:#7E848C">démo</span></div><div class="msgs">
      <div class="bub a" style="transition-delay:.1s">Wselt l chantier, kanfrgh daba<small>Chauffeur 3 · 10:42</small></div>
      <div class="bub sys" style="transition-delay:.6s">Rattaché à <span class="nw">BL-0974</span> · statut proposé : Livré</div>
-     <div class="bub b" style="transition-delay:1.1s">Bonjour, votre facture <span class="nw">FAC-DEMO-0412</span> de 6 360 MAD est disponible. Merci pour votre confiance.<small>Votre centrale · 11:05</small></div>
+     <div class="bub b" style="transition-delay:1.1s">Bonjour, votre facture <span class="nw">FAC-DEMO-0412</span> de 6 360 MAD est disponible.<small>Votre centrale · 11:05</small></div>
      <div class="bub b" style="transition-delay:1.6s">Rappel : la facture <span class="nw">FAC-DEMO-0412</span> de 6 360 MAD est échue depuis 7 jours. Le règlement peut se faire par virement.<small>J+7 · relance automatique</small></div>
      <div class="bub sys" style="transition-delay:2.1s">Paiement reçu · 6 360 MAD</div></div></div></div></div></div></article><article class="chap" data-i="4"><figure class="shot"><img src="media/ch5-yard-1024.webp" srcset="media/ch5-yard-640.webp 640w, media/ch5-yard-1024.webp 1024w" sizes="(max-width:980px) 92vw, 460px" width="1024" height="576" alt="Vue aérienne d'une centrale à béton et de ses toupies" loading="lazy" decoding="async"></figure><p class="n">05 · Trésorerie et marge</p><h3>Ce que gagne chaque mètre cube.</h3><p>Encaissements, dépenses et achats au même endroit. Vous voyez votre marge par formule et par client, pas seulement votre chiffre.</p><ul><li>Encaissements et dépenses</li><li>Marge par formule et par client</li><li>Synthèse du jour sur téléphone</li></ul><div class="mob" aria-hidden="true"><div class="screen"><div class="pane" data-i="4"><div class="ph"><b>Trésorerie</b><span>12 derniers mois, démo</span></div>
      <div class="kp"><div><small>Encaissé ce mois</small><b data-c="1240" data-u=" k">0</b></div><div><small>Marge moyenne</small><b data-c="23" data-u=" %">0</b></div><div><small>Délai de paiement</small><b data-c="38" data-u=" j">0</b></div></div>
      <div class="cash"><i class="" data-h="52"></i><i class="" data-h="58"></i><i class="n" data-h="49"></i><i class="" data-h="63"></i><i class="" data-h="70"></i><i class="" data-h="66"></i><i class="" data-h="74"></i><i class="n" data-h="61"></i><i class="" data-h="78"></i><i class="" data-h="82"></i><i class="" data-h="76"></i><i class="" data-h="90"></i></div>
      <div class="legend"><span>Encaissé</span><span class="x">Mois en retard</span></div></div></div></div></article></div><!--/pre:chaps-->
       <div class="pin" aria-hidden="true">
-        <!--pre:rail--><div class="rail" id="rail"><button type="button" data-i="0" tabindex="-1"><i></i><span>Commandes et BL</span></button><button type="button" data-i="1" tabindex="-1"><i></i><span>Production et silos</span></button><button type="button" data-i="2" tabindex="-1"><i></i><span>Factures complètes</span></button><button type="button" data-i="3" tabindex="-1"><i></i><span>Relances et WhatsApp</span></button><button type="button" data-i="4" tabindex="-1"><i></i><span>Trésorerie et marge</span></button></div><!--/pre:rail-->
+        <!--pre:rail--><div class="rail" id="rail"><button type="button" data-i="0" tabindex="-1"><i></i><span>Commandes</span></button><button type="button" data-i="1" tabindex="-1"><i></i><span>Silos</span></button><button type="button" data-i="2" tabindex="-1"><i></i><span>Factures</span></button><button type="button" data-i="3" tabindex="-1"><i></i><span>Relances</span></button><button type="button" data-i="4" tabindex="-1"><i></i><span>Trésorerie</span></button></div><!--/pre:rail-->
         <!--pre:screen--><div class="screen" id="screen"><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><b>TBOS</b><span class="tn">Centrale démo, Rabat</span></div><div class="side"><i></i><i></i><i></i><i></i><i></i></div><div class="pane" data-i="0"><div class="ph"><b>Bons de livraison</b><span>Aujourd'hui, démo</span></div>
      <div class="kp"><div><small>BL livrés</small><b data-c="44">0</b></div><div><small>m³ livrés</small><b data-c="352">0</b></div><div><small>À facturer</small><b data-c="3">0</b></div></div>
      <div class="tb"><div><span>BL</span><span>Client</span><span>m³</span><span>Statut</span></div>
@@ -628,7 +633,7 @@ footer a:hover{color:var(--iv)}
      <div class="chk"><span>ICE</span><span>IF</span><span>RC</span><span>TP</span></div></div></div><div class="pane" data-i="3"><div class="phone"><div class="bar2"><span>WhatsApp, TBOS</span><span style="color:#7E848C">démo</span></div><div class="msgs">
      <div class="bub a" style="transition-delay:.1s">Wselt l chantier, kanfrgh daba<small>Chauffeur 3 · 10:42</small></div>
      <div class="bub sys" style="transition-delay:.6s">Rattaché à <span class="nw">BL-0974</span> · statut proposé : Livré</div>
-     <div class="bub b" style="transition-delay:1.1s">Bonjour, votre facture <span class="nw">FAC-DEMO-0412</span> de 6 360 MAD est disponible. Merci pour votre confiance.<small>Votre centrale · 11:05</small></div>
+     <div class="bub b" style="transition-delay:1.1s">Bonjour, votre facture <span class="nw">FAC-DEMO-0412</span> de 6 360 MAD est disponible.<small>Votre centrale · 11:05</small></div>
      <div class="bub b" style="transition-delay:1.6s">Rappel : la facture <span class="nw">FAC-DEMO-0412</span> de 6 360 MAD est échue depuis 7 jours. Le règlement peut se faire par virement.<small>J+7 · relance automatique</small></div>
      <div class="bub sys" style="transition-delay:2.1s">Paiement reçu · 6 360 MAD</div></div></div></div><div class="pane" data-i="4"><div class="ph"><b>Trésorerie</b><span>12 derniers mois, démo</span></div>
      <div class="kp"><div><small>Encaissé ce mois</small><b data-c="1240" data-u=" k">0</b></div><div><small>Marge moyenne</small><b data-c="23" data-u=" %">0</b></div><div><small>Délai de paiement</small><b data-c="38" data-u=" j">0</b></div></div>
@@ -641,7 +646,7 @@ footer a:hover{color:var(--iv)}
 
 <section class="sec light steps-sec" aria-labelledby="mise-h">
   <div class="wrap">
-    <h2 class="h2 rv" id="mise-h">Opérationnel en une journée. Pas en six mois.</h2>
+    <h2 class="h2 rv" id="mise-h" data-lines="1">Opérationnel en une journée. Pas en six mois.</h2>
     <div class="three rv">
       <div class="s3 rv"><div class="d" aria-hidden="true" data-n="1">1</div><h3>Nous connectons la centrale</h3><p>TBOS se met en place à côté de votre système de dosage. Rien à changer dans vos habitudes de production.</p></div>
       <div class="s3 rv"><div class="d" aria-hidden="true" data-n="2">2</div><h3>Nous paramétrons avec vous</h3><p>Identité légale, formules, prix et zones, clients et impayés en cours, camions et utilisateurs.</p></div>
@@ -671,7 +676,7 @@ footer a:hover{color:var(--iv)}
       </div>
       <div class="plans">
         <div class="plan rv"><div><h3>Essentiel</h3><p>Vendre, livrer et encaisser.</p></div><div class="pr">1 990 MAD<small>HT par mois</small></div></div>
-        <div class="plan rv"><div><h3>Pro</h3><p>Toute l'exploitation : dispatch, chauffeurs, labo.</p></div><div class="pr">4 990 MAD<small>HT par mois</small></div></div>
+        <div class="plan rv"><div><h3>Pro</h3><p>Toute l'exploitation : dispatch, chauffeurs, labo.</p></div><div class="pr">4 990 MAD<small>HT par mois</small></div></div>
         <div class="plan rv"><div><h3>Groupe</h3><p>Plusieurs centrales, un seul pilotage.</p></div><div class="pr">Sur devis<small>selon vos centrales</small></div></div>
         <p class="fine rv">TVA 20 % ajoutée au paiement. Deux mois offerts en paiement annuel. Messages WhatsApp inclus selon l'offre.</p>
       </div>
@@ -684,7 +689,7 @@ footer a:hover{color:var(--iv)}
     <div class="rv">
       <h2 class="sr" id="hist-h">Notre histoire</h2>
       <p class="quote">Conçu et développé aux USA, <em>né dans une centrale à béton au Maroc.</em></p>
-      <p>Nous avons vécu les commandes prises au téléphone, les bons de livraison égarés et les impayés découverts trop tard. Nous avons construit l'outil qui nous manquait : simple, en français et en arabe, pensé pour le terrain.</p>
+      <p>Nous avons vécu les commandes prises au téléphone, les bons de livraison égarés et les impayés découverts trop tard. Nous avons construit l'outil qui nous manquait : simple, en français et en arabe, pensé pour le terrain.</p>
       <p>TBOS est conçu pour s'adapter pays par pays, en commençant par le Maroc.</p>
     </div>
     <div class="map rv">
