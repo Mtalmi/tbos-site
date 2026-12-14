@@ -13,6 +13,27 @@ const PRERENDER = new URLSearchParams(location.search).has('prerender');
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const later = (fn, ms) => setTimeout(fn, ms);
 
+/* Interface strings that live in code, per page language (<html lang>). Page copy lives in the HTML and sectors/<id>[.<lang>].js. */
+const LANG = (DOC.lang || 'fr').slice(0, 2);
+const UI = {
+  fr: { num: 'fr-FR', play: 'Lecture', pause: 'Pause', pauseL: 'Mettre en pause la vidéo et les animations', playL: 'Relancer la vidéo et les animations',
+        hi: 'Bonjour, je souhaite être rappelé au sujet de TBOS.', hiFond: 'Bonjour, je souhaite réserver une place Centrale Fondatrice TBOS.',
+        n: 'Nom', t: 'Téléphone', s: 'Société', v: 'Ville',
+        blocked: u => `Votre navigateur a bloqué WhatsApp. <a href="${u}" target="_blank" rel="noopener">Ouvrir WhatsApp avec votre demande</a>, puis envoyez le message.`,
+        sent: 'Merci ! WhatsApp s\'ouvre avec votre demande : envoyez le message et l\'équipe vous rappelle sous 24 h ouvrées.', tenant: 'Centrale démo' },
+  en: { num: 'en-US', play: 'Play', pause: 'Pause', pauseL: 'Pause the video and animations', playL: 'Play the video and animations',
+        hi: 'Hello, I would like a call back about TBOS.', hiFond: 'Hello, I would like to reserve a TBOS Founding Plant place.',
+        n: 'Name', t: 'Phone', s: 'Company', v: 'City',
+        blocked: u => `Your browser blocked WhatsApp. <a href="${u}" target="_blank" rel="noopener">Open WhatsApp with your request</a>, then send the message.`,
+        sent: 'Thank you! WhatsApp is opening with your request: send the message and the team will call you back within one working day.', tenant: 'Demo plant' },
+  ar: { num: 'fr-FR', play: 'تشغيل', pause: 'إيقاف', pauseL: 'إيقاف الفيديو والحركات مؤقتًا', playL: 'تشغيل الفيديو والحركات',
+        hi: 'السلام عليكم، أود أن تتصلوا بي بخصوص TBOS.', hiFond: 'السلام عليكم، أود حجز مكان ضمن المحطات المؤسِّسة لـ TBOS.',
+        n: 'الاسم', t: 'الهاتف', s: 'الشركة', v: 'المدينة',
+        blocked: u => `منع متصفحك فتح واتساب. <a href="${u}" target="_blank" rel="noopener">افتح واتساب مع طلبك</a>، ثم أرسل الرسالة.`,
+        sent: 'شكرًا! يُفتح واتساب مع طلبك: أرسل الرسالة وسيتصل بك الفريق خلال يوم عمل.', tenant: 'محطة تجريبية' }
+};
+const T = UI[LANG] || UI.fr;
+
 /* Where the app lives, and the sales line. Shared by every sector. */
 const APP = 'https://app.tbos.pro';
 const PHONE = { wa: '18085974138', tel: '+18085974138', label: '+1 808 597 4138' }; // temporary: Max's line until the TBOS sales number is ready
@@ -30,7 +51,7 @@ const PRE = !PRERENDER && DOC.dataset.pre === ID;
 DOC.dataset.sector = ID;
 
 const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const fmt = n => n.toLocaleString('fr-FR').replace(/[  ]/g,' ');
+const fmt = n => { const t = n.toLocaleString(T.num); return LANG === 'ar' ? t.replace(/[\u00a0]/g,'\u202f') : t.replace(/[\u202f\u00a0]/g,' '); };
 
 /* SEO per sector */
 if (S.seo) {
@@ -47,7 +68,7 @@ const B = {
   qs: () => QA.map((x,i) => `<button type="button" data-i="${i}">${x.q}</button>`).join(''),
   chaps: () => CH.map((c,i) => `<article class="chap" data-i="${i}">${c.photo ? `<figure class="shot">${pic(c.photo, c.alt, '(max-width:980px) 92vw, 460px')}</figure>` : ''}<p class="n">${String(i+1).padStart(2,'0')} · ${c.t}</p><h3>${c.h}</h3><p>${c.p}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="mob" aria-hidden="true"><div class="screen"><div class="pane" data-i="${i}">${c.pane}</div></div></div></article>`).join(''),
   rail: () => CH.map((c,i) => `<button type="button" data-i="${i}" tabindex="-1"><i></i><span>${c.r || c.t}</span></button>`).join(''),
-  screen: () => `<div class="chrome"><span class="dots"><i></i><i></i><i></i></span><b>TBOS</b><span class="tn">${esc(S.tenant || 'Centrale démo')}</span></div><div class="side">${CH.map(() => '<i></i>').join('')}</div>` + CH.map((c,i) => `<div class="pane" data-i="${i}">${c.pane}</div>`).join(''),
+  screen: () => `<div class="chrome"><span class="dots"><i></i><i></i><i></i></span><b>TBOS</b><span class="tn">${esc(S.tenant || T.tenant)}</span></div><div class="side">${CH.map(() => '<i></i>').join('')}</div>` + CH.map((c,i) => `<div class="pane" data-i="${i}">${c.pane}</div>`).join(''),
   faq: () => (S.faq || []).map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')
 };
 if (!PRE) {
@@ -104,7 +125,8 @@ const ems = steps.map(st => st.querySelector('em'));
 const emTxt = ems.map(e => e.textContent);
 let timers = [], running = false, paused = false;
 /* before a step runs, its value reads as pending: 0 m³, 0 MAD, ... and 6 360 MAD still owed */
-const NUM = /\d[\d ]*\d|\d/;
+const NUM = /\d[\d ,\u202f]*\d|\d/;
+const num = t => +String(t).replace(/[\s,]/g,'');
 const owed = (emTxt[1].match(NUM) || ['0'])[0];
 const pending = emTxt.map((t,i) => i === emTxt.length - 1 ? t.replace(NUM, owed) : NUM.test(t) ? t.replace(NUM, '0') : '…');
 const clear = () => { timers.forEach(clearTimeout); timers = []; };
@@ -130,8 +152,8 @@ const runDelivery = () => {
     timers.push(later(() => {
       if (i) { steps[i-1].classList.remove('on'); steps[i-1].classList.add('dn'); }
       st.classList.add('on');
-      const m = emTxt[i].match(/^(\d[\d ]*\d|\d)(\s.*)$/);
-      if (m) { const v = +m[1].replace(/\s/g,''); i === n - 1 ? count(ems[i], +owed.replace(/\s/g,''), v, m[2], 700) : count(ems[i], 0, v, m[2], 700); }
+      const m = emTxt[i].match(/^(\d[\d ,\u202f]*\d|\d)(\s.*)$/);
+      if (m) { const v = num(m[1]); i === n - 1 ? count(ems[i], num(owed), v, m[2], 700) : count(ems[i], 0, v, m[2], 700); }
       else ems[i].textContent = emTxt[i];
     }, i * STEP));
   });
@@ -160,7 +182,7 @@ const pickVideo = v => {
   if (w <= 760 && innerHeight > w) return v.portrait || v.std;
   return (w >= 1280 || w * dpr >= 2200) && v.wide ? v.wide : (v.std || v.wide);
 };
-const setSnd = playing => { snd.textContent = playing ? 'Pause' : 'Lecture'; snd.setAttribute('aria-pressed', String(!playing)); snd.setAttribute('aria-label', playing ? 'Mettre en pause la vidéo et les animations' : 'Relancer la vidéo et les animations'); };
+const setSnd = playing => { snd.textContent = playing ? T.pause : T.play; snd.setAttribute('aria-pressed', String(!playing)); snd.setAttribute('aria-label', playing ? T.pauseL : T.playL); };
 let wantPlay = true;
 if (RM || SAVE_DATA || !H.video) {
   vid.remove();
@@ -303,14 +325,13 @@ form.addEventListener('submit', e => {
   let first = null;
   Object.values(fields).forEach(([inp, msg, test]) => { const bad = !test(inp.value.trim()); bad ? inp.setAttribute('aria-invalid','true') : inp.removeAttribute('aria-invalid'); msg.hidden = !bad; if (bad && !first) first = inp; });
   if (first) { first.focus(); ok.textContent = ''; return; }
-  const msg = [intent === 'fond' ? 'Bonjour, je souhaite réserver une place Centrale Fondatrice TBOS.' : 'Bonjour, je souhaite être rappelé au sujet de TBOS.',
-    'Nom : ' + g('n'), 'Téléphone : ' + g('t'),
-    g('s') && 'Société : ' + g('s'), g('v') && 'Ville : ' + g('v')].filter(Boolean).join('\n');
+  const sep = LANG === 'fr' ? ' : ' : ': ';
+  const msg = [intent === 'fond' ? T.hiFond : T.hi,
+    T.n + sep + g('n'), T.t + sep + g('t'),
+    g('s') && T.s + sep + g('s'), g('v') && T.v + sep + g('v')].filter(Boolean).join('\n');
   const url = 'https://wa.me/' + PHONE.wa + '?text=' + encodeURIComponent(msg);
   const w = window.open(url, '_blank'); if (w) w.opener = null;
-  ok.innerHTML = w === null
-    ? `Votre navigateur a bloqué WhatsApp. <a href="${url}" target="_blank" rel="noopener">Ouvrir WhatsApp avec votre demande</a>, puis envoyez le message.`
-    : 'Merci ! WhatsApp s\'ouvre avec votre demande : envoyez le message et l\'équipe vous rappelle sous 24 h ouvrées.';
+  ok.innerHTML = w === null ? T.blocked(url) : T.sent;
 });
 
 watch();
