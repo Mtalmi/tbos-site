@@ -58,6 +58,10 @@ if (!PRE) {
 if (!QA.length) { const s = $('#ia'); if (s) s.remove(); $$('a[href="#ia"]').forEach(a => a.remove()); }
 if (PRERENDER) { DOC.classList.remove('js'); window.__TBOS_PRE = true; return; }
 
+/* poster fades in once decoded, so it never pops */
+const poster = $('.hv img');
+if (poster) { const ld = () => poster.classList.add('ld'); poster.complete && poster.naturalWidth ? ld() : (poster.addEventListener('load', ld), poster.addEventListener('error', ld)); }
+
 /* ---------- word masks for the headline and section titles ---------- */
 const split = (el, step) => {
   if (!el || el.dataset.split) return; el.dataset.split = 1;
@@ -78,7 +82,7 @@ const go = () => { if (!DOC.classList.contains('ready')) { DOC.classList.add('re
 const nav = $('#nav'), bar = $('#spb');
 const onScroll = () => {
   nav.classList.toggle('sc', scrollY > 10);
-  if (!CSS.supports('animation-timeline: scroll()')) { const h = DOC.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }
+  if (RM || !CSS.supports('animation-timeline: scroll()')) { const h = DOC.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }
 };
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 const navLinks = $$('.links a');
@@ -98,11 +102,15 @@ const stepsEl = $('#steps'), prog = $('#hprog'), rep = $('#hrep'), cta = $('#hct
 const steps = $$('#steps .st');
 const ems = steps.map(st => st.querySelector('em'));
 const emTxt = ems.map(e => e.textContent);
-let timers = [], running = false, stopped = false;
+let timers = [], running = false, paused = false;
+/* before a step runs, its value reads as pending: 0 m³, 0 MAD, ... and 6 360 MAD still owed */
+const NUM = /\d[\d ]*\d|\d/;
+const owed = (emTxt[1].match(NUM) || ['0'])[0];
+const pending = emTxt.map((t,i) => i === emTxt.length - 1 ? t.replace(NUM, owed) : NUM.test(t) ? t.replace(NUM, '0') : '…');
 const clear = () => { timers.forEach(clearTimeout); timers = []; };
 const count = (el, from, to, unit, d) => {
   const t0 = performance.now();
-  const tick = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)) + unit; if (k < 1 && running) requestAnimationFrame(tick); };
+  const tick = t => { if (!running) return; const k = Math.max(0, Math.min(1, (t - t0) / d)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)) + unit; if (k < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 };
 const finalState = () => {
@@ -114,16 +122,17 @@ const finalState = () => {
 };
 const runDelivery = () => {
   clear(); running = true; rep.classList.remove('in');
-  steps.forEach((st,i) => { st.classList.remove('on','dn','fin'); ems[i].textContent = emTxt[i]; });
+  steps.forEach((st,i) => { st.classList.remove('on','dn','fin'); ems[i].textContent = pending[i]; });
   prog.style.transition = 'none'; prog.style.transform = 'scaleX(0)'; void prog.offsetWidth;
-  const STEP = 1150, n = steps.length;
+  const STEP = 900, n = steps.length;
   prog.style.transition = `transform ${STEP * n}ms linear`; prog.style.transform = 'scaleX(1)';
   steps.forEach((st,i) => {
     timers.push(later(() => {
       if (i) { steps[i-1].classList.remove('on'); steps[i-1].classList.add('dn'); }
       st.classList.add('on');
       const m = emTxt[i].match(/^(\d[\d ]*\d|\d)(\s.*)$/);
-      if (m) { const v = +m[1].replace(/\s/g,''); i === n - 1 ? count(ems[i], +((emTxt[1].match(/\d[\d ]*\d|\d/) || ['0'])[0].replace(/\s/g,'')), v, m[2], 900) : count(ems[i], 0, v, m[2], 800); }
+      if (m) { const v = +m[1].replace(/\s/g,''); i === n - 1 ? count(ems[i], +owed.replace(/\s/g,''), v, m[2], 700) : count(ems[i], 0, v, m[2], 700); }
+      else ems[i].textContent = emTxt[i];
     }, i * STEP));
   });
   timers.push(later(() => {
@@ -132,10 +141,13 @@ const runDelivery = () => {
     if (cta) { cta.classList.add('shine'); later(() => cta.classList.remove('shine'), 1200); }
   }, n * STEP));
 };
-rep.addEventListener('click', () => { stopped = false; DOC.classList.remove('still'); runDelivery(); });
+rep.addEventListener('click', () => { paused = false; DOC.classList.remove('still'); runDelivery(); });
 function startHero() {
   if (RM) { finalState(); rep.hidden = true; return; }
-  timers.push(later(runDelivery, 1500));
+  if (!running) steps.forEach((st,i) => { ems[i].textContent = pending[i]; });
+  /* on phones the card sits below the fold: play it when it is actually seen */
+  if (innerWidth <= 980) new IntersectionObserver((es,o) => { if (es[0].isIntersecting) { o.disconnect(); if (!paused) runDelivery(); } }, {threshold:.6}).observe($('#stage'));
+  else timers.push(later(runDelivery, 1100));
 }
 
 /* ---------- hero video: muted, looping, inline autoplay. No click needed. ----------
@@ -153,7 +165,7 @@ let wantPlay = true;
 if (RM || SAVE_DATA || !H.video) {
   vid.remove();
   snd.hidden = RM;            // with data saver the button still pauses the animations
-  if (!RM) snd.addEventListener('click', () => { const on = DOC.classList.toggle('still'); if (on) finalState(); setSnd(!on); });
+  if (!RM) snd.addEventListener('click', () => { const on = DOC.classList.toggle('still'); paused = on; if (on) finalState(); setSnd(!on); });
   setSnd(!RM);
 } else {
   vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.loop = true;
@@ -169,8 +181,8 @@ if (RM || SAVE_DATA || !H.video) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); });
   ['pointerdown','touchstart','keydown','scroll'].forEach(ev => addEventListener(ev, tryPlay, {passive:true, once:true}));
   snd.addEventListener('click', () => {
-    if (wantPlay) { wantPlay = false; vid.pause(); DOC.classList.add('still'); finalState(); setSnd(false); }
-    else { wantPlay = true; DOC.classList.remove('still'); tryPlay(); setSnd(true); }
+    if (wantPlay) { wantPlay = false; paused = true; vid.pause(); DOC.classList.add('still'); finalState(); setSnd(false); }
+    else { wantPlay = true; paused = false; DOC.classList.remove('still'); tryPlay(); setSnd(true); }
   });
   new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) vid.pause(); else tryPlay(); })).observe($('#hero'));
   setSnd(true);
@@ -186,13 +198,18 @@ dio.observe($('#hero')); dio.observe($('#demo'));
 if (QA.length) {
   const typed = $('#typed'), ans = $('#ans'), think = $('#think'), status = $('#ask-status');
   const btns = $$('#qs button');
-  const auto = !RM && innerWidth > 980;
-  let qi = 0, tmr = [], cycle = null, seen = 0;
+  const auto = !RM && innerWidth > 980, term = $('.term');
+  let qi = 0, tmr = [], cycle = null, seen = 0, inView = false, held = false;
+  term.addEventListener('pointerenter', () => held = true); term.addEventListener('pointerleave', () => held = false);
+  $('#ia').addEventListener('focusin', () => held = true); $('#ia').addEventListener('focusout', () => held = false);
   const show = (i, user) => {
     tmr.forEach(clearTimeout); tmr = [];
     qi = i; btns.forEach((b,k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     const x = QA[i], max = x.unit.trim() === '%' ? 100 : Math.max(...x.rows.map(r => r[1]));
-    ans.classList.remove('in'); ans.innerHTML = ''; think.classList.remove('in'); typed.textContent = '';
+    think.classList.remove('in'); typed.textContent = '';
+    const had = ans.classList.contains('in');
+    ans.classList.remove('in'); if (had && !RM) ans.classList.add('out');
+    tmr.push(later(() => { ans.classList.remove('out'); ans.innerHTML = ''; }, had && !RM ? 200 : 0));
     const done = () => {
       think.classList.remove('in');
       ans.innerHTML = `<p>${x.a}</p><div class="chart">${x.rows.map(r => `<div class="row${r[2]?' hi':''}"><span>${r[0]}</span><div class="tr"><div class="fi" data-w="${r[1]/max}"></div></div><span class="v">${fmt(r[1])}${x.unit}</span></div>`).join('')}</div><div class="src">${x.src.map(s => `<span>${s}</span>`).join('')}</div>`;
@@ -201,16 +218,20 @@ if (QA.length) {
       if (user) status.textContent = x.q + ' ' + ans.querySelector('p').textContent;
     };
     if (RM) { typed.textContent = x.q; done(); return; }
-    [...x.q].forEach((c,k) => tmr.push(later(() => { typed.textContent += c; }, 26*k)));
-    tmr.push(later(() => think.classList.add('in'), 26*x.q.length + 150));
-    tmr.push(later(done, 26*x.q.length + 900));
+    if (paused) { typed.textContent = x.q; tmr.push(later(done, 220)); return; }
+    const T0 = had ? 220 : 0;
+    [...x.q].forEach((c,k) => tmr.push(later(() => { typed.textContent += c; }, T0 + 22*k)));
+    tmr.push(later(() => think.classList.add('in'), T0 + 22*x.q.length + 80));
+    tmr.push(later(done, T0 + 22*x.q.length + 580));
   };
   btns.forEach(b => b.addEventListener('click', () => { clearInterval(cycle); show(+b.dataset.i, true); }));
-  new IntersectionObserver((es,o) => { if (es[0].isIntersecting) {
-    show(0); o.disconnect();
-    /* plays each example once, then stops: nothing keeps moving while someone reads */
-    if (auto) cycle = setInterval(() => { if (++seen >= QA.length) { clearInterval(cycle); return; } show((qi+1) % QA.length); }, 7000);
-  } }, {threshold:.35}).observe($('.term'));
+  let started = false;
+  const mobile = innerWidth <= 980;
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && !started) {
+    started = true; show(0);
+    /* plays each example once, only while on screen and not being read or hovered, then stops */
+    if (auto) cycle = setInterval(() => { if (!inView || held || paused) return; if (++seen >= QA.length) { clearInterval(cycle); return; } show((qi+1) % QA.length); }, 7000);
+  } }, {threshold: mobile ? .6 : .35, rootMargin: mobile ? '0px 0px -96px 0px' : '0px'}).observe(term);
 }
 
 /* ---------- product tour ---------- */
@@ -247,7 +268,28 @@ act(0);
 
 /* ---------- founder card: the gold light follows the cursor ---------- */
 const fond = $('#fond');
-if (fond && FINE && !RM) fond.addEventListener('pointermove', e => { const r = fond.getBoundingClientRect(); fond.style.setProperty('--mx', (e.clientX - r.left) + 'px'); fond.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+const glow = $('#glow');
+if (fond && glow) {
+  const home = () => { const r = fond.getBoundingClientRect(); return [r.width * .82, r.height * .12]; };
+  let [x, y] = home(), [tx, ty] = [x, y], raf = 0;
+  const draw = () => { x += (tx - x) * .12; y += (ty - y) * .12; glow.style.transform = `translate3d(${x}px,${y}px,0)`; raf = (Math.abs(tx - x) + Math.abs(ty - y) > .5) ? requestAnimationFrame(draw) : 0; };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  glow.style.transform = `translate3d(${x}px,${y}px,0)`;
+  if (FINE && !RM) {
+    fond.addEventListener('pointermove', e => { const r = fond.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; kick(); });
+    fond.addEventListener('pointerleave', () => { [tx, ty] = home(); kick(); });
+  }
+  addEventListener('resize', () => { [tx, ty] = home(); x = tx; y = ty; glow.style.transform = `translate3d(${x}px,${y}px,0)`; });
+}
+
+/* ---------- setup steps: 1 fills, the link draws, then 2, then 3 ---------- */
+const three = $('.three'), s3 = $$('.three .s3');
+if (three) {
+  if (RM) three.classList.add('no-seq');
+  else new IntersectionObserver((es,o) => { if (!es[0].isIntersecting) return; o.disconnect();
+    s3.forEach((c,i) => { later(() => c.classList.add('lit'), 300 + i * 700); if (i < s3.length - 1) later(() => c.classList.add('link'), 300 + i * 700 + 450); });
+  }, {threshold:.5}).observe(three);
+}
 
 /* ---------- callback form: opens WhatsApp to the sales line with the request filled in ---------- */
 let intent = 'call';

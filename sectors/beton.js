@@ -34,7 +34,7 @@
      pane:`<div class="ph"><b>Bons de livraison</b><span>Aujourd'hui, démo</span></div>
      <div class="kp"><div><small>BL livrés</small><b data-c="44">0</b></div><div><small>m³ livrés</small><b data-c="352">0</b></div><div><small>À facturer</small><b data-c="3">0</b></div></div>
      <div class="tb"><div><span>BL</span><span>Client</span><span>m³</span><span>Statut</span></div>
-     <div><span class="m">BL-0974</span><span>Alpha BTP</span><span class="m">8</span><span><span class="tag g">Facturé</span></span></div>
+     <div class="hl"><span class="m">BL-0974</span><span>Alpha BTP</span><span class="m">8</span><span><span class="tag g">Facturé</span></span></div>
      <div><span class="m">BL-0975</span><span>Bêta Construction</span><span class="m">10</span><span><span class="tag g">Facturé</span></span></div>
      <div><span class="m">BL-0976</span><span>Gamma Travaux</span><span class="m">6</span><span><span class="tag y">À facturer</span></span></div>
      <div><span class="m">BL-0977</span><span>Delta Promotion</span><span class="m">12</span><span><span class="tag y">En route</span></span></div></div>`},
