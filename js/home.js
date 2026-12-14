@@ -7,7 +7,10 @@ const SAVE_DATA = !!(navigator.connection && navigator.connection.saveData);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 
 /* Links to the app. Change here when the routes move. */
-const LINKS = { demo: '/demo', login: '/auth', signup: '/signup' };
+/* Where the app lives, and the sales WhatsApp line for callback requests. Shared by every sector. */
+const APP = 'https://app.tbos.pro';
+const SALES_WHATSAPP = '212769481659';
+const LINKS = { demo: APP + '/demo', login: APP + '/auth', signup: APP + '/signup' };
 $$('[data-link]').forEach(a => { const u = LINKS[a.dataset.link]; if (u) a.href = u; });
 
 const ALL = window.TBOS_SECTORS || {};
@@ -144,8 +147,18 @@ act(0);
 /* FAQ */
 $('#faq').innerHTML = (S.faq || []).map(f => `<details class="rv"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
-/* callback form: no backend wired yet, so it only confirms locally */
-$('#rappel').addEventListener('submit', e => { e.preventDefault(); $('#ok').classList.add('in'); });
+/* callback form: opens WhatsApp to the sales line with the request filled in. */
+$('#rappel').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, g = k => (f.elements[k].value || '').trim();
+  if (!g('n') || !g('t')) { (g('n') ? f.elements.t : f.elements.n).focus(); f.classList.add('err'); return; }
+  f.classList.remove('err');
+  const msg = ['Bonjour, je souhaite être rappelé au sujet de TBOS.',
+    'Nom : ' + g('n'), 'Téléphone : ' + g('t'),
+    g('s') && 'Société : ' + g('s'), g('v') && 'Ville : ' + g('v')].filter(Boolean).join('\n');
+  window.open('https://wa.me/' + SALES_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  $('#ok').classList.add('in');
+});
 
 watch();
 })();
