@@ -47,7 +47,7 @@ const B = {
   qs: () => QA.map((x,i) => `<button type="button" data-i="${i}">${x.q}</button>`).join(''),
   chaps: () => CH.map((c,i) => `<article class="chap" data-i="${i}">${c.photo ? `<figure class="shot">${pic(c.photo, c.alt, '(max-width:980px) 92vw, 460px')}</figure>` : ''}<p class="n">${String(i+1).padStart(2,'0')} · ${c.t}</p><h3>${c.h}</h3><p>${c.p}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="mob" aria-hidden="true"><div class="screen"><div class="pane" data-i="${i}">${c.pane}</div></div></div></article>`).join(''),
   rail: () => CH.map((c,i) => `<button type="button" data-i="${i}" tabindex="-1"><i></i><span>${c.t}</span></button>`).join(''),
-  screen: () => CH.map((c,i) => `<div class="pane" data-i="${i}">${c.pane}</div>`).join(''),
+  screen: () => `<div class="chrome"><span class="dots"><i></i><i></i><i></i></span><b>TBOS</b><span class="tn">${esc(S.tenant || 'Centrale démo')}</span></div><div class="side">${CH.map(() => '<i></i>').join('')}</div>` + CH.map((c,i) => `<div class="pane" data-i="${i}">${c.pane}</div>`).join(''),
   faq: () => (S.faq || []).map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')
 };
 if (!PRE) {
@@ -61,9 +61,11 @@ if (PRERENDER) { DOC.classList.remove('js'); window.__TBOS_PRE = true; return; }
 /* ---------- word masks for the headline and section titles ---------- */
 const split = (el, step) => {
   if (!el || el.dataset.split) return; el.dataset.split = 1;
-  const words = el.textContent.trim().split(/\s+/);
-  el.setAttribute('aria-label', el.textContent.trim());
-  el.innerHTML = words.map((w,i) => `<span class="w" aria-hidden="true"><span style="transition-delay:${i*step}ms">${esc(w)}</span></span>`).join(' ');
+  const text = el.textContent.trim(); el.setAttribute('aria-label', text);
+  /* the hero headline keeps one sentence per line; titles keep their natural wrap */
+  const parts = el.id === 'h1' ? text.split(/(?<=[.!?])\s+/) : [text];
+  let i = 0;
+  el.innerHTML = parts.map(pt => `<span class="s" aria-hidden="true">` + pt.split(/\s+/).map(w => `<span class="w"><span style="transition-delay:${(i++)*step}ms">${esc(w)}</span></span>`).join(' ') + `</span>`).join(' ');
 };
 split($('#h1'), 80);
 $$('.h2.rv').forEach(h => split(h, 45));
@@ -144,7 +146,7 @@ const pickVideo = v => {
   if (!v) return null; if (typeof v === 'string') return v;
   const w = innerWidth, dpr = devicePixelRatio || 1;
   if (w <= 760 && innerHeight > w) return v.portrait || v.std;
-  return (w * dpr >= 2200 && v.wide) ? v.wide : (v.std || v.wide);
+  return (w >= 1280 || w * dpr >= 2200) && v.wide ? v.wide : (v.std || v.wide);
 };
 const setSnd = playing => { snd.textContent = playing ? 'Pause' : 'Lecture'; snd.setAttribute('aria-pressed', String(!playing)); snd.setAttribute('aria-label', playing ? 'Mettre en pause la vidéo et les animations' : 'Relancer la vidéo et les animations'); };
 let wantPlay = true;
@@ -175,8 +177,10 @@ if (RM || SAVE_DATA || !H.video) {
 }
 
 /* ---------- mobile dock: only once the hero is behind you ---------- */
-const dock = $('#dock');
-new IntersectionObserver(es => es.forEach(e => dock.classList.toggle('show', !e.isIntersecting)), {threshold:.08}).observe($('#hero'));
+/* hidden over the hero and over the final form, which has the same buttons */
+const dock = $('#dock'), dockOff = new Set(['hero']);
+const dio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? dockOff.add(e.target.id) : dockOff.delete(e.target.id)); dock.classList.toggle('show', dockOff.size === 0); }, {threshold:.08});
+dio.observe($('#hero')); dio.observe($('#demo'));
 
 /* ---------- Demandez à TBOS ---------- */
 if (QA.length) {
@@ -187,8 +191,8 @@ if (QA.length) {
   const show = (i, user) => {
     tmr.forEach(clearTimeout); tmr = [];
     qi = i; btns.forEach((b,k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
-    const x = QA[i], max = Math.max(...x.rows.map(r => r[1]));
-    ans.classList.remove('in'); think.classList.remove('in'); typed.textContent = '';
+    const x = QA[i], max = x.unit.trim() === '%' ? 100 : Math.max(...x.rows.map(r => r[1]));
+    ans.classList.remove('in'); ans.innerHTML = ''; think.classList.remove('in'); typed.textContent = '';
     const done = () => {
       think.classList.remove('in');
       ans.innerHTML = `<p>${x.a}</p><div class="chart">${x.rows.map(r => `<div class="row${r[2]?' hi':''}"><span>${r[0]}</span><div class="tr"><div class="fi" data-w="${r[1]/max}"></div></div><span class="v">${fmt(r[1])}${x.unit}</span></div>`).join('')}</div><div class="src">${x.src.map(s => `<span>${s}</span>`).join('')}</div>`;
@@ -231,6 +235,7 @@ const act = i => {
   if (i === cur) return; cur = i;
   chapEls.forEach((c,k) => c.classList.toggle('on', k === i));
   railBtns.forEach((b,k) => { b.classList.toggle('on', k === i); b.classList.toggle('dn', k < i); });
+  $$('#screen .side i').forEach((d,k) => d.classList.toggle('on', k === i));
   panes.forEach((pn,k) => { const on = k === i; pn.classList.toggle('on', on); on ? play(pn) : reset(pn); });
 };
 railBtns.forEach(b => b.addEventListener('click', () => chapEls[+b.dataset.i].scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'center'})));
