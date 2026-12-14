@@ -1,24 +1,36 @@
 /* TBOS homepage: shared layout, motion and wiring.
    Nothing sector-specific lives here: it all comes from sectors/<id>.js.
-   The edition is picked from ?secteur=<id>, then <html data-sector>, then "beton". */
+   The edition is picked from ?secteur=<id>, then <html data-sector>, then "beton".
+   The default edition's content is also written into index.html (tools/prerender.py) so crawlers,
+   link previews and no-JS visitors see it; this script then only wires the motion. */
 (() => {
+const DOC = document.documentElement;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SAVE_DATA = !!(navigator.connection && navigator.connection.saveData);
+const CONN = navigator.connection || {};
+const SAVE_DATA = !!CONN.saveData || /(^|-)2g|3g/.test(CONN.effectiveType || '');
+const FINE = matchMedia('(pointer: fine)').matches;
+const PRERENDER = new URLSearchParams(location.search).has('prerender');
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const later = (fn, ms) => setTimeout(fn, ms);
 
-/* Links to the app. Change here when the routes move. */
-/* Where the app lives, and the sales WhatsApp line for callback requests. Shared by every sector. */
+/* Where the app lives, and the sales line. Shared by every sector. */
 const APP = 'https://app.tbos.pro';
-const SALES_WHATSAPP = '18085974138'; // temporary: Max's personal line until the TBOS sales number is ready
+const PHONE = { wa: '18085974138', tel: '+18085974138', label: '+1 808 597 4138' }; // temporary: Max's line until the TBOS sales number is ready
 const LINKS = { demo: APP + '/demo', login: APP + '/auth', signup: APP + '/signup' };
 $$('[data-link]').forEach(a => { const u = LINKS[a.dataset.link]; if (u) a.href = u; });
+$$('a.tel').forEach(a => { a.href = 'tel:' + PHONE.tel; if (/\d/.test(a.textContent)) a.textContent = PHONE.label; });
 
 const ALL = window.TBOS_SECTORS || {};
-const want = new URLSearchParams(location.search).get('secteur') || document.documentElement.dataset.sector || 'beton';
+const want = new URLSearchParams(location.search).get('secteur') || DOC.dataset.sector || 'beton';
 const ID = ALL[want] ? want : 'beton';
 const S = ALL[ID];
-document.documentElement.dataset.sector = ID;
-if (!S) { console.error('TBOS: no sector config loaded'); return; }
+if (!S) { console.error('TBOS: no sector config loaded'); DOC.classList.remove('js'); return; }
+/* Content already in the HTML for this sector? Then don't rebuild it. */
+const PRE = !PRERENDER && DOC.dataset.pre === ID;
+DOC.dataset.sector = ID;
+
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmt = n => n.toLocaleString('fr-FR').replace(/[  ]/g,' ');
 
 /* SEO per sector */
 if (S.seo) {
@@ -27,96 +39,177 @@ if (S.seo) {
   set('mdesc', S.seo.description); set('ogt', S.seo.title); set('ogd', S.hero.lead);
 }
 
-/* nav border */
-const nav = $('#nav');
-addEventListener('scroll', () => nav.classList.toggle('sc', scrollY > 10), {passive:true});
-
-/* hero copy */
-const H = S.hero;
-$('#hkick').textContent = H.kick; $('#hlead').textContent = H.lead; $('#hlive').textContent = H.live;
-const h1 = $('#h1'); h1.textContent = H.h1;
-h1.innerHTML = H.h1.split(' ').map((w,i) => `<span class="w" style="transition-delay:${i*70}ms">${w.replace(/</g,'&lt;')}</span>`).join(' ');
-requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
-
-/* reveal on scroll */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15, rootMargin:'0px 0px -40px 0px'});
-const watch = () => $$('.rv:not(.in),.s3:not(.in)').forEach((el,i) => { el.style.transitionDelay = (el.classList.contains('s3') || el.parentElement.classList.contains('plans') || el.closest('.trust')) ? (i%4)*90+'ms' : ''; io.observe(el); });
-
-/* hero live card */
-const stepsEl = $('#steps'), prog = $('#hprog');
-stepsEl.innerHTML = H.steps.map(x => `<div class="st"><small>${x[0]}</small><b>${x[1]}</b><em>${x[2]}</em></div>`).join('');
-const steps = $$('#steps .st');
-let p = 0;
-const setP = n => {
-  p = n;
-  steps.forEach((st,i) => { st.classList.toggle('on', i === n); st.classList.toggle('dn', i < n); });
-  if (!RM) { prog.classList.remove('run'); void prog.offsetWidth; prog.classList.add('run'); }
+/* ---------- builders (also used by tools/prerender.py) ---------- */
+const H = S.hero, CH = S.chapters || [], QA = S.ask || [];
+const pic = (base, alt, sizes, eager) => `<img src="${base}-1024.webp" srcset="${base}-640.webp 640w, ${base}-1024.webp 1024w" sizes="${sizes}" width="1024" height="576" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+const B = {
+  steps: () => H.steps.map(x => `<div class="st"><small>${x[0]}</small><b>${x[1]}</b><em>${x[2]}</em></div>`).join(''),
+  qs: () => QA.map((x,i) => `<button type="button" data-i="${i}">${x.q}</button>`).join(''),
+  chaps: () => CH.map((c,i) => `<article class="chap" data-i="${i}">${c.photo ? `<figure class="shot">${pic(c.photo, c.alt, '(max-width:980px) 92vw, 460px')}</figure>` : ''}<p class="n">${String(i+1).padStart(2,'0')} · ${c.t}</p><h3>${c.h}</h3><p>${c.p}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="mob" aria-hidden="true"><div class="screen"><div class="pane" data-i="${i}">${c.pane}</div></div></div></article>`).join(''),
+  rail: () => CH.map((c,i) => `<button type="button" data-i="${i}" tabindex="-1"><i></i><span>${c.t}</span></button>`).join(''),
+  screen: () => CH.map((c,i) => `<div class="pane" data-i="${i}">${c.pane}</div>`).join(''),
+  faq: () => (S.faq || []).map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')
 };
-setP(0);
-if (!RM) setInterval(() => setP((p+1)%H.steps.length), 2600);
+if (!PRE) {
+  $('#hkick').textContent = H.kick; $('#hlead').textContent = H.lead; $('#hlive').textContent = H.live; $('#h1').textContent = H.h1;
+  if (S.tour) { $('#teye').textContent = S.tour.eye; $('#th2').textContent = S.tour.h2; $('#tsub').textContent = S.tour.sub; }
+  Object.keys(B).forEach(k => { const el = document.getElementById(k); if (el) el.innerHTML = B[k](); });
+}
+if (!QA.length) { const s = $('#ia'); if (s) s.remove(); $$('a[href="#ia"]').forEach(a => a.remove()); }
+if (PRERENDER) { DOC.classList.remove('js'); window.__TBOS_PRE = true; return; }
 
-/* hero video: muted, looping, inline autoplay. No click needed.
-   Poster shows first; the video fades in once it actually plays.
-   Not loaded at all with reduced motion or data saver. */
-const hv = $('.hv'), vid = $('#hvid'), snd = $('#hsnd');
-hv.style.backgroundImage = `url("${H.poster}")`;
+/* ---------- word masks for the headline and section titles ---------- */
+const split = (el, step) => {
+  if (!el || el.dataset.split) return; el.dataset.split = 1;
+  const words = el.textContent.trim().split(/\s+/);
+  el.setAttribute('aria-label', el.textContent.trim());
+  el.innerHTML = words.map((w,i) => `<span class="w" aria-hidden="true"><span style="transition-delay:${i*step}ms">${esc(w)}</span></span>`).join(' ');
+};
+split($('#h1'), 80);
+$$('.h2.rv').forEach(h => split(h, 45));
+
+/* page is ready once fonts are in (max 700 ms), so the headline doesn't reflow mid-animation */
+const go = () => { if (!DOC.classList.contains('ready')) { DOC.classList.add('ready'); document.body.classList.add('ready'); startHero(); } };
+(document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => later(r, 700))]) : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(go)));
+
+/* ---------- nav: border, scroll progress, current section ---------- */
+const nav = $('#nav'), bar = $('#spb');
+const onScroll = () => {
+  nav.classList.toggle('sc', scrollY > 10);
+  if (!CSS.supports('animation-timeline: scroll()')) { const h = DOC.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }
+};
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const navLinks = $$('.links a');
+const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('cur', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
+navLinks.forEach(a => { const t = $(a.getAttribute('href')); if (t) sio.observe(t); });
+
+/* ---------- reveals ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+const watch = () => $$('.rv:not(.in)').forEach(el => {
+  const p = el.parentElement;
+  if (p && (p.classList.contains('three') || p.classList.contains('plans') || p.closest('.trust'))) el.style.transitionDelay = ([...p.children].indexOf(el) % 4) * 90 + 'ms';
+  io.observe(el);
+});
+
+/* ---------- hero: one delivery, BL to payment, played once ---------- */
+const stepsEl = $('#steps'), prog = $('#hprog'), rep = $('#hrep'), cta = $('#hcta');
+const steps = $$('#steps .st');
+const ems = steps.map(st => st.querySelector('em'));
+const emTxt = ems.map(e => e.textContent);
+let timers = [], running = false, stopped = false;
+const clear = () => { timers.forEach(clearTimeout); timers = []; };
+const count = (el, from, to, unit, d) => {
+  const t0 = performance.now();
+  const tick = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)) + unit; if (k < 1 && running) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+};
+const finalState = () => {
+  clear(); running = false;
+  steps.forEach((st,i) => { st.classList.remove('on'); st.classList.add('dn'); ems[i].textContent = emTxt[i]; });
+  steps[steps.length-1].classList.add('fin');
+  prog.style.transition = 'none'; prog.style.transform = 'scaleX(1)';
+  rep.classList.add('in');
+};
+const runDelivery = () => {
+  clear(); running = true; rep.classList.remove('in');
+  steps.forEach((st,i) => { st.classList.remove('on','dn','fin'); ems[i].textContent = emTxt[i]; });
+  prog.style.transition = 'none'; prog.style.transform = 'scaleX(0)'; void prog.offsetWidth;
+  const STEP = 1150, n = steps.length;
+  prog.style.transition = `transform ${STEP * n}ms linear`; prog.style.transform = 'scaleX(1)';
+  steps.forEach((st,i) => {
+    timers.push(later(() => {
+      if (i) { steps[i-1].classList.remove('on'); steps[i-1].classList.add('dn'); }
+      st.classList.add('on');
+      const m = emTxt[i].match(/^(\d[\d ]*\d|\d)(\s.*)$/);
+      if (m) { const v = +m[1].replace(/\s/g,''); i === n - 1 ? count(ems[i], +((emTxt[1].match(/\d[\d ]*\d|\d/) || ['0'])[0].replace(/\s/g,'')), v, m[2], 900) : count(ems[i], 0, v, m[2], 800); }
+    }, i * STEP));
+  });
+  timers.push(later(() => {
+    steps[n-1].classList.remove('on'); steps[n-1].classList.add('dn','fin');
+    running = false; rep.classList.add('in');
+    if (cta) { cta.classList.add('shine'); later(() => cta.classList.remove('shine'), 1200); }
+  }, n * STEP));
+};
+rep.addEventListener('click', () => { stopped = false; DOC.classList.remove('still'); runDelivery(); });
+function startHero() {
+  if (RM) { finalState(); rep.hidden = true; return; }
+  timers.push(later(runDelivery, 1500));
+}
+
+/* ---------- hero video: muted, looping, inline autoplay. No click needed. ----------
+   The poster (first frame) paints first; the video loads after the page, picked for the screen,
+   and fades in once it truly plays. Skipped for reduced motion, data saver and slow networks. */
+const vid = $('#hvid'), snd = $('#hsnd');
+const pickVideo = v => {
+  if (!v) return null; if (typeof v === 'string') return v;
+  const w = innerWidth, dpr = devicePixelRatio || 1;
+  if (w <= 760 && innerHeight > w) return v.portrait || v.std;
+  return (w * dpr >= 2200 && v.wide) ? v.wide : (v.std || v.wide);
+};
+const setSnd = playing => { snd.textContent = playing ? 'Pause' : 'Lecture'; snd.setAttribute('aria-pressed', String(!playing)); snd.setAttribute('aria-label', playing ? 'Mettre en pause la vidéo et les animations' : 'Relancer la vidéo et les animations'); };
+let wantPlay = true;
 if (RM || SAVE_DATA || !H.video) {
-  vid.remove(); snd.hidden = true;
+  vid.remove();
+  snd.hidden = RM;            // with data saver the button still pauses the animations
+  if (!RM) snd.addEventListener('click', () => { const on = DOC.classList.toggle('still'); if (on) finalState(); setSnd(!on); });
+  setSnd(!RM);
 } else {
-  hv.classList.add('kb');
-  vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.loop = true; vid.autoplay = true;
-  vid.poster = H.poster;
-  let wantPlay = true, started = false;
-  const label = () => { const on = !vid.paused; snd.textContent = on ? 'Pause' : 'Lecture'; snd.setAttribute('aria-label', on ? 'Mettre la vidéo en pause' : 'Lancer la vidéo'); };
-  const tryPlay = () => { if (!wantPlay || !vid.paused) return; vid.muted = true; const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); };
-  vid.addEventListener('playing', () => { if (!started) { started = true; vid.classList.add('on'); hv.classList.remove('kb'); } label(); });
-  vid.addEventListener('pause', label);
+  vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.loop = true;
+  const tryPlay = () => { if (!wantPlay || !vid.src || !vid.paused) return; vid.muted = true; const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {}); };
+  vid.addEventListener('playing', () => { vid.classList.add('on'); setSnd(true); });
+  vid.addEventListener('pause', () => setSnd(false));
   vid.addEventListener('canplay', tryPlay);
-  vid.addEventListener('error', () => { snd.hidden = true; });
-  vid.src = H.video;
-  tryPlay(); label();
+  vid.addEventListener('error', () => { vid.remove(); });
+  const load = () => { vid.preload = 'auto'; vid.src = pickVideo(H.video); vid.autoplay = true; tryPlay(); };
+  const idle = window.requestIdleCallback || (f => later(f, 300));
+  if (document.readyState === 'complete') idle(load, {timeout:1200}); else addEventListener('load', () => idle(load, {timeout:1200}));
   /* Low-power modes can refuse the first play(): retry when the tab returns or on the first interaction. */
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); });
   ['pointerdown','touchstart','keydown','scroll'].forEach(ev => addEventListener(ev, tryPlay, {passive:true, once:true}));
-  snd.addEventListener('click', () => { if (vid.paused) { wantPlay = true; tryPlay(); } else { wantPlay = false; vid.pause(); } });
-  /* pause while the hero is off screen */
+  snd.addEventListener('click', () => {
+    if (wantPlay) { wantPlay = false; vid.pause(); DOC.classList.add('still'); finalState(); setSnd(false); }
+    else { wantPlay = true; DOC.classList.remove('still'); tryPlay(); setSnd(true); }
+  });
   new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) vid.pause(); else tryPlay(); })).observe($('#hero'));
+  setSnd(true);
 }
 
-/* Demandez à TBOS */
-const QA = S.ask || [];
-const fmt = n => n.toLocaleString('fr-FR').replace(/ | /g,' ');
-if (!QA.length) { const s = $('#ia'); if (s) s.remove(); $$('a[href="#ia"]').forEach(a => a.remove()); }
-else {
-  const qs = $('#qs'), typed = $('#typed'), ans = $('#ans');
-  qs.innerHTML = QA.map((x,i) => `<button type="button" data-i="${i}">${x.q}</button>`).join('');
+/* ---------- mobile dock: only once the hero is behind you ---------- */
+const dock = $('#dock');
+new IntersectionObserver(es => es.forEach(e => dock.classList.toggle('show', !e.isIntersecting)), {threshold:.08}).observe($('#hero'));
+
+/* ---------- Demandez à TBOS ---------- */
+if (QA.length) {
+  const typed = $('#typed'), ans = $('#ans'), think = $('#think'), status = $('#ask-status');
   const btns = $$('#qs button');
-  let qi = 0, tmr = [], auto;
-  const show = i => {
+  const auto = !RM && innerWidth > 980;
+  let qi = 0, tmr = [], cycle = null, seen = 0;
+  const show = (i, user) => {
     tmr.forEach(clearTimeout); tmr = [];
-    qi = i; btns.forEach((b,k) => b.classList.toggle('on', k === i));
+    qi = i; btns.forEach((b,k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', String(k === i)); });
     const x = QA[i], max = Math.max(...x.rows.map(r => r[1]));
-    ans.classList.remove('in'); typed.textContent = '';
+    ans.classList.remove('in'); think.classList.remove('in'); typed.textContent = '';
     const done = () => {
-      ans.innerHTML = `<p>${x.a}</p><div class="chart">${x.rows.map(r => `<div class="row${r[2]?' hi':''}"><span>${r[0]}</span><div class="tr"><div class="fi" data-w="${r[1]/max*100}"></div></div><span class="v">${fmt(r[1])}${x.unit}</span></div>`).join('')}</div><div class="src">${x.src.map(s => `<span>${s}</span>`).join('')}</div>`;
+      think.classList.remove('in');
+      ans.innerHTML = `<p>${x.a}</p><div class="chart">${x.rows.map(r => `<div class="row${r[2]?' hi':''}"><span>${r[0]}</span><div class="tr"><div class="fi" data-w="${r[1]/max}"></div></div><span class="v">${fmt(r[1])}${x.unit}</span></div>`).join('')}</div><div class="src">${x.src.map(s => `<span>${s}</span>`).join('')}</div>`;
       ans.classList.add('in');
-      tmr.push(setTimeout(() => ans.querySelectorAll('.fi').forEach(f => f.style.width = f.dataset.w + '%'), 120));
+      tmr.push(later(() => ans.querySelectorAll('.fi').forEach((f,k) => { f.style.transitionDelay = k*70+'ms'; f.style.transform = `scaleX(${f.dataset.w})`; }), 120));
+      if (user) status.textContent = x.q + ' ' + ans.querySelector('p').textContent;
     };
     if (RM) { typed.textContent = x.q; done(); return; }
-    [...x.q].forEach((c,k) => tmr.push(setTimeout(() => { typed.textContent += c; }, 28*k)));
-    tmr.push(setTimeout(done, 28*x.q.length + 350));
+    [...x.q].forEach((c,k) => tmr.push(later(() => { typed.textContent += c; }, 26*k)));
+    tmr.push(later(() => think.classList.add('in'), 26*x.q.length + 150));
+    tmr.push(later(done, 26*x.q.length + 900));
   };
-  btns.forEach(b => b.addEventListener('click', () => { clearInterval(auto); show(+b.dataset.i); }));
-  new IntersectionObserver((es,o) => { if (es[0].isIntersecting) { show(0); if (!RM) auto = setInterval(() => show((qi+1)%QA.length), 7500); o.disconnect(); } }, {threshold:.35}).observe($('.term'));
+  btns.forEach(b => b.addEventListener('click', () => { clearInterval(cycle); show(+b.dataset.i, true); }));
+  new IntersectionObserver((es,o) => { if (es[0].isIntersecting) {
+    show(0); o.disconnect();
+    /* plays each example once, then stops: nothing keeps moving while someone reads */
+    if (auto) cycle = setInterval(() => { if (++seen >= QA.length) { clearInterval(cycle); return; } show((qi+1) % QA.length); }, 7000);
+  } }, {threshold:.35}).observe($('.term'));
 }
 
-/* product tour */
-if (S.tour) { $('#teye').textContent = S.tour.eye; $('#th2').textContent = S.tour.h2; $('#tsub').textContent = S.tour.sub; }
-const CH = S.chapters;
-const chaps = $('#chaps'), screen = $('#screen');
-chaps.innerHTML = CH.map((c,i) => `<article class="chap" data-i="${i}">${c.photo ? `<figure class="shot"><img src="${c.photo}" alt="${c.alt}" loading="lazy" decoding="async"></figure>` : ''}<p class="n">${c.t}</p><h3>${c.h}</h3><p>${c.p}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="mob"><div class="screen"><div class="pane" data-i="${i}" style="--bg:url(&quot;${c.photo}&quot;)">${c.pane}</div></div></div></article>`).join('');
-screen.innerHTML = CH.map((c,i) => `<div class="pane" data-i="${i}" style="--bg:url(&quot;${c.photo}&quot;)">${c.pane}</div>`).join('');
-
+/* ---------- product tour ---------- */
 const play = pane => {
   pane.querySelectorAll('[data-c]').forEach(b => {
     const end = +b.dataset.c, u = b.dataset.u || '';
@@ -125,39 +218,52 @@ const play = pane => {
     const tick = t => { const k = Math.min(1,(t-t0)/d), e = 1-Math.pow(1-k,3); b.textContent = fmt(Math.round(end*e))+u; if (k<1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   });
-  pane.querySelectorAll('.lvl,.cash i').forEach(x => x.style.height = x.dataset.h + '%');
+  pane.querySelectorAll('.lvl,.cash i').forEach((x,k) => { x.style.transitionDelay = (x.matches('.cash i') ? k*45 : k*90) + 'ms'; x.style.transform = `scaleY(${x.dataset.h/100})`; });
   pane.querySelectorAll('.bub').forEach(x => x.classList.add('in'));
 };
 const reset = pane => {
-  pane.querySelectorAll('.lvl,.cash i').forEach(x => x.style.height = '0');
+  pane.querySelectorAll('.lvl,.cash i').forEach(x => { x.style.transitionDelay = '0ms'; x.style.transform = 'scaleY(0)'; });
   pane.querySelectorAll('.bub').forEach(x => x.classList.remove('in'));
 };
+const chapEls = $$('#chaps .chap'), railBtns = $$('#rail button'), panes = $$('#screen .pane');
 let cur = -1;
 const act = i => {
   if (i === cur) return; cur = i;
-  $$('#chaps .chap').forEach((c,k) => c.classList.toggle('on', k === i));
-  $$('#screen .pane').forEach((pn,k) => { const on = k === i; pn.classList.toggle('on', on); on ? play(pn) : reset(pn); });
+  chapEls.forEach((c,k) => c.classList.toggle('on', k === i));
+  railBtns.forEach((b,k) => { b.classList.toggle('on', k === i); b.classList.toggle('dn', k < i); });
+  panes.forEach((pn,k) => { const on = k === i; pn.classList.toggle('on', on); on ? play(pn) : reset(pn); });
 };
+railBtns.forEach(b => b.addEventListener('click', () => chapEls[+b.dataset.i].scrollIntoView({behavior: RM ? 'auto' : 'smooth', block:'center'})));
 const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) act(+e.target.dataset.i); }), {rootMargin:'-45% 0px -45% 0px'});
-$$('#chaps .chap').forEach(c => cio.observe(c));
+chapEls.forEach(c => cio.observe(c));
 const mio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const pn = e.target; pn.classList.add('on'); play(pn); mio.unobserve(pn); } }), {threshold:.3});
 $$('.mob .pane').forEach(pn => mio.observe(pn));
 act(0);
 
-/* FAQ */
-$('#faq').innerHTML = (S.faq || []).map(f => `<details class="rv"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+/* ---------- founder card: the gold light follows the cursor ---------- */
+const fond = $('#fond');
+if (fond && FINE && !RM) fond.addEventListener('pointermove', e => { const r = fond.getBoundingClientRect(); fond.style.setProperty('--mx', (e.clientX - r.left) + 'px'); fond.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
 
-/* callback form: opens WhatsApp to the sales line with the request filled in. */
-$('#rappel').addEventListener('submit', e => {
+/* ---------- callback form: opens WhatsApp to the sales line with the request filled in ---------- */
+let intent = 'call';
+$$('[data-msg="fond"]').forEach(a => a.addEventListener('click', () => { intent = 'fond'; }));
+const form = $('#rappel'), ok = $('#ok');
+const fields = { n: [form.elements.n, $('#e-n'), v => v.length > 1], t: [form.elements.t, $('#e-t'), v => (v.match(/\d/g) || []).length >= 8] };
+Object.values(fields).forEach(([inp, msg, test]) => inp.addEventListener('input', () => { if (test(inp.value.trim())) { inp.removeAttribute('aria-invalid'); msg.hidden = true; } }));
+form.addEventListener('submit', e => {
   e.preventDefault();
-  const f = e.target, g = k => (f.elements[k].value || '').trim();
-  if (!g('n') || !g('t')) { (g('n') ? f.elements.t : f.elements.n).focus(); f.classList.add('err'); return; }
-  f.classList.remove('err');
-  const msg = ['Bonjour, je souhaite être rappelé au sujet de TBOS.',
+  const g = k => (form.elements[k].value || '').trim();
+  let first = null;
+  Object.values(fields).forEach(([inp, msg, test]) => { const bad = !test(inp.value.trim()); bad ? inp.setAttribute('aria-invalid','true') : inp.removeAttribute('aria-invalid'); msg.hidden = !bad; if (bad && !first) first = inp; });
+  if (first) { first.focus(); ok.textContent = ''; return; }
+  const msg = [intent === 'fond' ? 'Bonjour, je souhaite réserver une place Centrale Fondatrice TBOS.' : 'Bonjour, je souhaite être rappelé au sujet de TBOS.',
     'Nom : ' + g('n'), 'Téléphone : ' + g('t'),
     g('s') && 'Société : ' + g('s'), g('v') && 'Ville : ' + g('v')].filter(Boolean).join('\n');
-  window.open('https://wa.me/' + SALES_WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-  $('#ok').classList.add('in');
+  const url = 'https://wa.me/' + PHONE.wa + '?text=' + encodeURIComponent(msg);
+  const w = window.open(url, '_blank'); if (w) w.opener = null;
+  ok.innerHTML = w === null
+    ? `Votre navigateur a bloqué WhatsApp. <a href="${url}" target="_blank" rel="noopener">Ouvrir WhatsApp avec votre demande</a>, puis envoyez le message.`
+    : 'Merci ! WhatsApp s\'ouvre avec votre demande : envoyez le message et l\'équipe vous rappelle sous 24 h ouvrées.';
 });
 
 watch();
