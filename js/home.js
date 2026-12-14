@@ -9,7 +9,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 /* Links to the app. Change here when the routes move. */
 /* Where the app lives, and the sales WhatsApp line for callback requests. Shared by every sector. */
 const APP = 'https://app.tbos.pro';
-const SALES_WHATSAPP = '212769481659';
+const SALES_WHATSAPP = '18085974138'; // temporary: Max's personal line until the TBOS sales number is ready
 const LINKS = { demo: APP + '/demo', login: APP + '/auth', signup: APP + '/signup' };
 $$('[data-link]').forEach(a => { const u = LINKS[a.dataset.link]; if (u) a.href = u; });
 
