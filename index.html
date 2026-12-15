@@ -437,8 +437,10 @@ html[lang=en] .h1{font-size:clamp(38px,min(3.7vw,6vh),54px)}
 .plan p{font-size:14px;color:var(--st);margin-top:4px}
 .plan .pr{font:700 20px var(--disp);text-align:right;white-space:nowrap}
 .plan .pr small{display:block;font:400 12px var(--body);color:var(--st);white-space:normal;max-width:220px;margin-left:auto}
+.plan .pr{margin-inline-start:auto}
 .plan .pr em{display:block;margin-top:6px;font:600 13px var(--body);font-style:normal;color:#8A6410;white-space:normal}
 [dir=rtl] .plan .pr small{margin-left:0;margin-right:auto}
+@media(max-width:560px){.plan{flex-wrap:wrap!important}.plan>div:first-child{flex:1 1 100%!important}.plan .pr{flex:1 1 100%;text-align:start!important;white-space:normal;margin-inline-start:0}.plan .pr small{margin:0;max-width:none}}
 .fine{font-size:13px;color:var(--st);margin-top:6px}
 
 /* story */

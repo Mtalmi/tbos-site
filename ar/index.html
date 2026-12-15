@@ -437,8 +437,10 @@ html[lang=en] .h1{font-size:clamp(38px,min(3.7vw,6vh),54px)}
 .plan p{font-size:14px;color:var(--st);margin-top:4px}
 .plan .pr{font:700 20px var(--disp);text-align:right;white-space:nowrap}
 .plan .pr small{display:block;font:400 12px var(--body);color:var(--st);white-space:normal;max-width:220px;margin-left:auto}
+.plan .pr{margin-inline-start:auto}
 .plan .pr em{display:block;margin-top:6px;font:600 13px var(--body);font-style:normal;color:#8A6410;white-space:normal}
 [dir=rtl] .plan .pr small{margin-left:0;margin-right:auto}
+@media(max-width:560px){.plan{flex-wrap:wrap!important}.plan>div:first-child{flex:1 1 100%!important}.plan .pr{flex:1 1 100%;text-align:start!important;white-space:normal;margin-inline-start:0}.plan .pr small{margin:0;max-width:none}}
 .fine{font-size:13px;color:var(--st);margin-top:6px}
 
 /* story */
@@ -730,9 +732,9 @@ footer a:hover{color:var(--iv)}
         <a class="btn b-au" href="#rappel" data-msg="fond">احجز مكاني <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div class="plans">
-        <div class="plan rv"><div><h3>Essentiel</h3><p>البيع والتسليم والتحصيل.</p></div><div class="pr">1 990 درهم<small>شهريًا دون احتساب الضريبة · لكل محطة، مستخدمون بلا حدود</small><em>سعر المؤسِّسين: 799 درهم، أي تخفيض 60 %</em></div></div>
-        <div class="plan rv"><div><h3>Pro</h3><p>كل الاستغلال: التوزيع، السائقون، المختبر.</p></div><div class="pr">4 990 درهم<small>شهريًا دون احتساب الضريبة · لكل محطة، مستخدمون بلا حدود</small><em>سعر المؤسِّسين: 1 200 درهم، أي تخفيض 76 %</em></div></div>
-        <div class="plan rv"><div><h3>Groupe</h3><p>عدة محطات، وقيادة واحدة.</p></div><div class="pr">ابتداءً من 12 000 درهم<small>شهريًا دون احتساب الضريبة · عدة محطات، مستخدمون بلا حدود</small><em>سعر المؤسِّسين: ابتداءً من 2 900 درهم، أي تخفيض 76 %</em></div></div>
+        <div class="plan rv"><div><h3>Essentiel</h3><p>البيع والتسليم والتحصيل.</p></div><div class="pr">1 990 درهم<small>شهريًا دون احتساب الضريبة · لكل محطة، مستخدمون بلا حدود</small><em>سعر المؤسِّسين: 799 درهم، أي تخفيض 60 %</em></div></div>
+        <div class="plan rv"><div><h3>Pro</h3><p>كل الاستغلال: التوزيع، السائقون، المختبر.</p></div><div class="pr">4 990 درهم<small>شهريًا دون احتساب الضريبة · لكل محطة، مستخدمون بلا حدود</small><em>سعر المؤسِّسين: 1 200 درهم، أي تخفيض 76 %</em></div></div>
+        <div class="plan rv"><div><h3>Groupe</h3><p>عدة محطات، وقيادة واحدة.</p></div><div class="pr">ابتداءً من 12 000 درهم<small>شهريًا دون احتساب الضريبة · عدة محطات، مستخدمون بلا حدود</small><em>سعر المؤسِّسين: ابتداءً من 2 900 درهم، أي تخفيض 76 %</em></div></div>
         <p class="fine rv">تُضاف الضريبة على القيمة المضافة 20 % عند الأداء. شهران مجانًا عند الأداء السنوي. رسائل واتساب مشمولة حسب العرض.</p>
       </div>
     </div>
