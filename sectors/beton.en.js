@@ -66,7 +66,7 @@
      rows:[['Cement 1',64,0],['Cement 2',18,1],['Sand 0/4',72,0],['Gravel 8/15',55,0]],unit:' %',src:['Today\'s stock','7-day consumption']}
   ],
   faq: [
-    ['How much does it cost?','Founding Plants pay 990 MAD per month for the first year. After that, Essentiel is 1,990 MAD per month and Pro is 4,990 MAD per month, excluding VAT. Groupe is quoted on request.'],
+    ['How much does it cost?','Essentiel is 1,990 MAD per month, Pro 4,990 MAD and Groupe from 12,000 MAD, excluding VAT, per plant with unlimited users. The first 10 Founding Plants pay 799 MAD (Essentiel), 1,200 MAD (Pro) or from 2,900 MAD (Groupe), a price locked for life, with a free connection. Every plan starts with a 14-day free trial.'],
     ['How long does it take to get started?','One day to set up and train your team. The "Getting started" checklist and training mode guide you after that.'],
     ['Where is our data hosted?','Your data is hosted in Paris, France. It stays confidential and you can export it at any time.'],
     ['Which languages does it support?','The app works in French and Arabic, and drivers can write on WhatsApp in Darija.'],

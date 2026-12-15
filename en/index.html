@@ -436,7 +436,9 @@ html[lang=en] .h1{font-size:clamp(38px,min(3.7vw,6vh),54px)}
 .plan h3{font-size:20px;letter-spacing:-.01em}
 .plan p{font-size:14px;color:var(--st);margin-top:4px}
 .plan .pr{font:700 20px var(--disp);text-align:right;white-space:nowrap}
-.plan .pr small{display:block;font:400 12px var(--body);color:var(--st)}
+.plan .pr small{display:block;font:400 12px var(--body);color:var(--st);white-space:normal;max-width:220px;margin-left:auto}
+.plan .pr em{display:block;margin-top:6px;font:600 13px var(--body);font-style:normal;color:#8A6410;white-space:normal}
+[dir=rtl] .plan .pr small{margin-left:0;margin-right:auto}
 .fine{font-size:13px;color:var(--st);margin-top:6px}
 
 /* story */
@@ -674,26 +676,26 @@ footer a:hover{color:var(--iv)}
 <section class="sec light" id="offre" aria-labelledby="offre-h">
   <div class="wrap">
     <p class="eye rv">Launch offer</p>
-    <h2 class="h2 rv" id="offre-h">Become one of 4 Founding Plants.</h2>
-    <p class="sub rv">We are launching TBOS with four plants in Morocco. They get it at the best price, with no risk.</p>
+    <h2 class="h2 rv" id="offre-h">Become one of 10 Founding Plants.</h2>
+    <p class="sub rv">The only system built to run a concrete plant, proven live in a working plant in Morocco. The first 10 plants keep their founding price for life.</p>
     <div class="offer">
       <div class="fond rv" id="fond"><div class="glow" id="glow" aria-hidden="true"></div>
-        <p class="eye">Founding Plants</p>
+        <p class="eye">Founding Plants · first 10 only</p>
         <h3>TBOS in your plant, at a founder's price.</h3>
-        <div class="price"><b>990 MAD</b><span>per month, for the first year</span></div>
+        <div class="price"><b>799 MAD</b><span>per month excl. VAT instead of 1,990 MAD, locked for life</span></div>
         <ul>
+          <li>14-day free trial, no charge</li>
           <li>Free connection to your plant</li>
-          <li>You pay once TBOS is running</li>
-          <li>Founder's price guaranteed for the whole first year</li>
-          <li>Limited to 4 plants in Morocco</li>
+          <li>Founding price locked for life</li>
+          <li>Per plant, unlimited users</li>
         </ul>
-        <div class="seats"><span>4 places, until 31 January 2027</span></div>
+        <div class="seats"><span>10 places, until 31 January 2027</span></div>
         <a class="btn b-au" href="#rappel" data-msg="fond">Reserve my place <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div class="plans">
-        <div class="plan rv"><div><h3>Essentiel</h3><p>Sell, deliver and get paid.</p></div><div class="pr">1,990 MAD<small>per month, excl. VAT</small></div></div>
-        <div class="plan rv"><div><h3>Pro</h3><p>Your whole operation: dispatch, drivers, lab.</p></div><div class="pr">4,990 MAD<small>per month, excl. VAT</small></div></div>
-        <div class="plan rv"><div><h3>Groupe</h3><p>Several plants, one place to run them.</p></div><div class="pr">On request<small>based on your plants</small></div></div>
+        <div class="plan rv"><div><h3>Essentiel</h3><p>Sell, deliver and get paid.</p></div><div class="pr">1,990 MAD<small>per month excl. VAT · per plant, unlimited users</small><em>Founding: 799 MAD, 60% off</em></div></div>
+        <div class="plan rv"><div><h3>Pro</h3><p>Your whole operation: dispatch, drivers, lab.</p></div><div class="pr">4,990 MAD<small>per month excl. VAT · per plant, unlimited users</small><em>Founding: 1,200 MAD, 76% off</em></div></div>
+        <div class="plan rv"><div><h3>Groupe</h3><p>Several plants, one place to run them.</p></div><div class="pr">From 12,000 MAD<small>per month excl. VAT · several plants, unlimited users</small><em>Founding: from 2,900 MAD, 76% off</em></div></div>
         <p class="fine rv">20 % VAT added at payment. Two months free when you pay yearly. WhatsApp messages included depending on the plan.</p>
       </div>
     </div>
@@ -726,7 +728,7 @@ footer a:hover{color:var(--iv)}
   <div class="wrap">
     <p class="eye rv ctr">Frequently asked questions</p>
     <h2 class="h2 rv" id="faq-h" style="text-align:center;margin:0 auto">Before you call us</h2>
-    <!--pre:faq--><div class="faq" id="faq"><details><summary>How much does it cost?</summary><p>Founding Plants pay 990 MAD per month for the first year. After that, Essentiel is 1,990 MAD per month and Pro is 4,990 MAD per month, excluding VAT. Groupe is quoted on request.</p></details><details><summary>How long does it take to get started?</summary><p>One day to set up and train your team. The "Getting started" checklist and training mode guide you after that.</p></details><details><summary>Where is our data hosted?</summary><p>Your data is hosted in Paris, France. It stays confidential and you can export it at any time.</p></details><details><summary>Which languages does it support?</summary><p>The app works in French and Arabic, and drivers can write on WhatsApp in Darija.</p></details><details><summary>Do we need to change our batching system?</summary><p>No. TBOS runs alongside your batching system. We check the connection with you during setup.</p></details><details><summary>Who is behind TBOS?</summary><p>A team that designed and built TBOS in the USA, based on what it lived through at a concrete plant in Morocco. TBOS is published by KASOLIVING SARL, in Rabat.</p></details></div><!--/pre:faq-->
+    <!--pre:faq--><div class="faq" id="faq"><details><summary>How much does it cost?</summary><p>Essentiel is 1,990 MAD per month, Pro 4,990 MAD and Groupe from 12,000 MAD, excluding VAT, per plant with unlimited users. The first 10 Founding Plants pay 799 MAD (Essentiel), 1,200 MAD (Pro) or from 2,900 MAD (Groupe), a price locked for life, with a free connection. Every plan starts with a 14-day free trial.</p></details><details><summary>How long does it take to get started?</summary><p>One day to set up and train your team. The "Getting started" checklist and training mode guide you after that.</p></details><details><summary>Where is our data hosted?</summary><p>Your data is hosted in Paris, France. It stays confidential and you can export it at any time.</p></details><details><summary>Which languages does it support?</summary><p>The app works in French and Arabic, and drivers can write on WhatsApp in Darija.</p></details><details><summary>Do we need to change our batching system?</summary><p>No. TBOS runs alongside your batching system. We check the connection with you during setup.</p></details><details><summary>Who is behind TBOS?</summary><p>A team that designed and built TBOS in the USA, based on what it lived through at a concrete plant in Morocco. TBOS is published by KASOLIVING SARL, in Rabat.</p></details></div><!--/pre:faq-->
   </div>
 </section>
 

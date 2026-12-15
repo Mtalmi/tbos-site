@@ -71,7 +71,7 @@
      rows:[['Ciment 1',64,0],['Ciment 2',18,1],['Sable 0/4',72,0],['Gravette 8/15',55,0]],unit:' %',src:['Stock du jour','Consommation 7 j']}
   ],
   faq: [
-    ['Combien ça coûte ?','Les Centrales Fondatrices paient 990 MAD par mois la première année. Ensuite, Essentiel est à 1 990 MAD HT par mois et Pro à 4 990 MAD HT par mois. Groupe est sur devis.'],
+    ['Combien ça coûte ?','Essentiel est à 1 990 MAD HT par mois, Pro à 4 990 MAD et Groupe dès 12 000 MAD, par centrale avec des utilisateurs illimités. Les 10 premières Centrales Fondatrices paient 799 MAD (Essentiel), 1 200 MAD (Pro) ou dès 2 900 MAD (Groupe), un prix verrouillé à vie, raccordement offert. Chaque offre commence par 14 jours d\'essai gratuit.'],
     ['Combien de temps pour démarrer ?','Une journée pour le paramétrage et la formation de votre équipe. La liste « Mise en route » et le mode formation vous accompagnent ensuite.'],
     ['Où sont hébergées nos données ?','Vos données sont hébergées à Paris, en France. Elles restent confidentielles et vous pouvez les exporter à tout moment.'],
     ['Est-ce disponible en arabe ?','Oui. L\'interface existe en français et en arabe, et les chauffeurs peuvent écrire sur WhatsApp en darija.'],

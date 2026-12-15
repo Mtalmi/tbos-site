@@ -436,7 +436,9 @@ html[lang=en] .h1{font-size:clamp(38px,min(3.7vw,6vh),54px)}
 .plan h3{font-size:20px;letter-spacing:-.01em}
 .plan p{font-size:14px;color:var(--st);margin-top:4px}
 .plan .pr{font:700 20px var(--disp);text-align:right;white-space:nowrap}
-.plan .pr small{display:block;font:400 12px var(--body);color:var(--st)}
+.plan .pr small{display:block;font:400 12px var(--body);color:var(--st);white-space:normal;max-width:220px;margin-left:auto}
+.plan .pr em{display:block;margin-top:6px;font:600 13px var(--body);font-style:normal;color:#8A6410;white-space:normal}
+[dir=rtl] .plan .pr small{margin-left:0;margin-right:auto}
 .fine{font-size:13px;color:var(--st);margin-top:6px}
 
 /* story */
@@ -711,26 +713,26 @@ footer a:hover{color:var(--iv)}
 <section class="sec light" id="offre" aria-labelledby="offre-h">
   <div class="wrap">
     <p class="eye rv">عرض الانطلاق</p>
-    <h2 class="h2 rv" id="offre-h">اجعل محطتك واحدة من 4 محطات مؤسِّسة.</h2>
-    <p class="sub rv">نطلق TBOS مع أربع محطات بالمغرب. تحصل عليه بأفضل سعر، ودون مخاطرة.</p>
+    <h2 class="h2 rv" id="offre-h">اجعل محطتك واحدة من 10 محطات مؤسِّسة.</h2>
+    <p class="sub rv">النظام الوحيد المصمَّم لتسيير محطة خرسانة، والمجرَّب في ظروف حقيقية داخل محطة بالمغرب. تحتفظ المحطات العشر الأولى بسعر المؤسِّسين مدى الحياة.</p>
     <div class="offer">
       <div class="fond rv" id="fond"><div class="glow" id="glow" aria-hidden="true"></div>
-        <p class="eye">المحطات المؤسِّسة</p>
+        <p class="eye">المحطات المؤسِّسة · العشر الأولى فقط</p>
         <h3>TBOS في محطتك، بسعر المؤسِّسين.</h3>
-        <div class="price"><b>990 درهم</b><span>شهريًا، خلال السنة الأولى</span></div>
+        <div class="price"><b>799 درهم</b><span>شهريًا دون احتساب الضريبة بدل 1 990 درهم، ثابت مدى الحياة</span></div>
         <ul>
+          <li>14 يومًا تجربة مجانية، دون أي اقتطاع</li>
           <li>ربط مجاني بمحطتك</li>
-          <li>تؤدي بعد أن يشتغل TBOS</li>
-          <li>سعر المؤسِّسين مضمون طوال السنة الأولى</li>
-          <li>عدد محدود في 4 محطات بالمغرب</li>
+          <li>سعر المؤسِّسين ثابت مدى الحياة</li>
+          <li>لكل محطة، مستخدمون بلا حدود</li>
         </ul>
-        <div class="seats"><span>4 أماكن، إلى غاية 31 يناير 2027</span></div>
+        <div class="seats"><span>10 أماكن، إلى غاية 31 يناير 2027</span></div>
         <a class="btn b-au" href="#rappel" data-msg="fond">احجز مكاني <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <div class="plans">
-        <div class="plan rv"><div><h3>Essentiel</h3><p>البيع والتسليم والتحصيل.</p></div><div class="pr">1 990 درهم<small>شهريًا دون احتساب الضريبة</small></div></div>
-        <div class="plan rv"><div><h3>Pro</h3><p>كل الاستغلال: التوزيع، السائقون، المختبر.</p></div><div class="pr">4 990 درهم<small>شهريًا دون احتساب الضريبة</small></div></div>
-        <div class="plan rv"><div><h3>Groupe</h3><p>عدة محطات، وقيادة واحدة.</p></div><div class="pr">حسب الطلب<small>حسب محطاتكم</small></div></div>
+        <div class="plan rv"><div><h3>Essentiel</h3><p>البيع والتسليم والتحصيل.</p></div><div class="pr">1 990 درهم<small>شهريًا دون احتساب الضريبة · لكل محطة، مستخدمون بلا حدود</small><em>سعر المؤسِّسين: 799 درهم، أي تخفيض 60 %</em></div></div>
+        <div class="plan rv"><div><h3>Pro</h3><p>كل الاستغلال: التوزيع، السائقون، المختبر.</p></div><div class="pr">4 990 درهم<small>شهريًا دون احتساب الضريبة · لكل محطة، مستخدمون بلا حدود</small><em>سعر المؤسِّسين: 1 200 درهم، أي تخفيض 76 %</em></div></div>
+        <div class="plan rv"><div><h3>Groupe</h3><p>عدة محطات، وقيادة واحدة.</p></div><div class="pr">ابتداءً من 12 000 درهم<small>شهريًا دون احتساب الضريبة · عدة محطات، مستخدمون بلا حدود</small><em>سعر المؤسِّسين: ابتداءً من 2 900 درهم، أي تخفيض 76 %</em></div></div>
         <p class="fine rv">تُضاف الضريبة على القيمة المضافة 20 % عند الأداء. شهران مجانًا عند الأداء السنوي. رسائل واتساب مشمولة حسب العرض.</p>
       </div>
     </div>
@@ -763,7 +765,7 @@ footer a:hover{color:var(--iv)}
   <div class="wrap">
     <p class="eye rv ctr">أسئلة شائعة</p>
     <h2 class="h2 rv" id="faq-h" style="text-align:center;margin:0 auto">قبل أن تتصل بنا</h2>
-    <!--pre:faq--><div class="faq" id="faq"><details><summary>كم يكلّف؟</summary><p>تؤدي المحطات المؤسِّسة 990 درهمًا شهريًا خلال السنة الأولى. بعد ذلك، عرض Essentiel بـ 1 990 درهم شهريًا وعرض Pro بـ 4 990 درهم شهريًا، دون احتساب الضريبة على القيمة المضافة. عرض Groupe حسب الطلب.</p></details><details><summary>كم يستغرق الانطلاق؟</summary><p>يوم واحد للإعداد وتكوين فريقك. ثم ترافقك قائمة «الانطلاق» ووضع التكوين.</p></details><details><summary>أين تُستضاف بياناتنا؟</summary><p>تُستضاف بياناتك في باريس، فرنسا. تبقى سرية ويمكنك تصديرها في أي وقت.</p></details><details><summary>هل البرنامج متوفر بالعربية؟</summary><p>نعم. الواجهة متوفرة بالفرنسية والعربية، ويمكن للسائقين الكتابة عبر واتساب بالدارجة.</p></details><details><summary>هل يجب تغيير نظام الخلط لدينا؟</summary><p>لا. يعمل TBOS إلى جانب نظام الخلط لديكم. نتحقق معكم من الربط خلال الإعداد.</p></details><details><summary>من يقف وراء TBOS؟</summary><p>فريق صمّم TBOS وطوّره في الولايات المتحدة، انطلاقًا مما عاشه في محطة للخرسانة بالمغرب. ينشر TBOS شركة KASOLIVING SARL بالرباط.</p></details></div><!--/pre:faq-->
+    <!--pre:faq--><div class="faq" id="faq"><details><summary>كم يكلّف؟</summary><p>عرض Essentiel بـ 1 990 درهم شهريًا، وPro بـ 4 990 درهم، وGroupe ابتداءً من 12 000 درهم، دون احتساب الضريبة على القيمة المضافة، لكل محطة مع مستخدمين بلا حدود. تؤدي المحطات المؤسِّسة العشر الأولى 799 درهم (Essentiel) أو 1 200 درهم (Pro) أو ابتداءً من 2 900 درهم (Groupe)، بسعر ثابت مدى الحياة وربط مجاني. يبدأ كل عرض بـ 14 يومًا تجربة مجانية.</p></details><details><summary>كم يستغرق الانطلاق؟</summary><p>يوم واحد للإعداد وتكوين فريقك. ثم ترافقك قائمة «الانطلاق» ووضع التكوين.</p></details><details><summary>أين تُستضاف بياناتنا؟</summary><p>تُستضاف بياناتك في باريس، فرنسا. تبقى سرية ويمكنك تصديرها في أي وقت.</p></details><details><summary>هل البرنامج متوفر بالعربية؟</summary><p>نعم. الواجهة متوفرة بالفرنسية والعربية، ويمكن للسائقين الكتابة عبر واتساب بالدارجة.</p></details><details><summary>هل يجب تغيير نظام الخلط لدينا؟</summary><p>لا. يعمل TBOS إلى جانب نظام الخلط لديكم. نتحقق معكم من الربط خلال الإعداد.</p></details><details><summary>من يقف وراء TBOS؟</summary><p>فريق صمّم TBOS وطوّره في الولايات المتحدة، انطلاقًا مما عاشه في محطة للخرسانة بالمغرب. ينشر TBOS شركة KASOLIVING SARL بالرباط.</p></details></div><!--/pre:faq-->
   </div>
 </section>
 
