@@ -71,7 +71,10 @@
      rows:[['Ciment 1',64,0],['Ciment 2',18,1],['Sable 0/4',72,0],['Gravette 8/15',55,0]],unit:' %',src:['Stock du jour','Consommation 7 j']}
   ],
   faq: [
-    ['Combien ça coûte ?','Essentiel est à 1 990 MAD HT par mois, Pro à 4 990 MAD et Groupe dès 12 000 MAD, par centrale avec des utilisateurs illimités. Les 10 premières Centrales Fondatrices paient 799 MAD (Essentiel), 1 200 MAD (Pro) ou dès 2 900 MAD (Groupe), un prix verrouillé à vie, raccordement offert. Chaque offre commence par 14 jours d\'essai gratuit.'],
+    ['Combien ça coûte ?','Essentiel est à 1 990 MAD HT par mois, Pro à 4 990 MAD et Groupe dès 12 000 MAD, par centrale avec des utilisateurs illimités. Les 5 premières Centrales Fondatrices paient 799 MAD (Essentiel), 1 200 MAD (Pro) ou dès 2 900 MAD (Groupe) : prix bloqué 3 ans, sans engagement, installation guidée offerte. Chaque bon de commande indique le prix exact convenu. En annuel, 2 mois offerts, hors offre fondateurs.'],
+    ['Et si ça casse mon exploitation ?','On ne coupe jamais votre méthode actuelle. TBOS tourne en parallèle le temps que vous soyez à l\'aise, et nous l\'installons avec vous sur vos vraies données. Si vous l\'arrêtez, votre exploitation tourne exactement comme avant.'],
+    ['Mes gars ne vont pas l\'utiliser.','C\'est pour ça que l\'installation est guidée : nous formons votre équipe sur place, sur vos propres livraisons (offert pour les Centrales Fondatrices). C\'est en français et en arabe, sur téléphone. On commence par le bon de livraison, et on ajoute le reste quand c\'est devenu une habitude.'],
+    ['On tourne déjà sur Excel et WhatsApp.','Ça marche jusqu\'au jour où un bon se perd ou où un client conteste un volume. TBOS garde la simplicité, mais tout est relié : une livraison saisie une fois devient la facture, la trésorerie et la preuve.'],
     ['Combien de temps pour démarrer ?','Une journée pour le paramétrage et la formation de votre équipe. La liste « Mise en route » et le mode formation vous accompagnent ensuite.'],
     ['Où sont hébergées nos données ?','Vos données sont hébergées à Paris, en France. Elles restent confidentielles et vous pouvez les exporter à tout moment.'],
     ['Est-ce disponible en arabe ?','Oui. L\'interface existe en français et en arabe, et les chauffeurs peuvent écrire sur WhatsApp en darija.'],
