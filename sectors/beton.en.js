@@ -4,7 +4,7 @@
   tenant: 'Demo plant, Rabat',
   seo: {
     title: 'Concrete plant software in Morocco: deliveries, invoices, late payments | TBOS',
-    description: 'Management software for ready-mix concrete plants in Morocco: every delivery invoiced, every late payment chased on WhatsApp, silos and cash in one place.'
+    description: 'Management software for ready-mix concrete plants in Morocco: every delivery invoiced, every late payment chased on WhatsApp, silos and payments in one place.'
   },
   hero: {
     video: { portrait: '/media/hero-portrait.mp4', std: '/media/hero-720.mp4', wide: '/media/hero-1080.mp4' },
@@ -73,7 +73,7 @@
     ['How long does it take to get started?','One day to set up and train your team. The "Getting started" checklist and training mode guide you after that.'],
     ['Where is our data hosted?','Your data is hosted in Paris, France. It stays confidential and you can export it at any time.'],
     ['Which languages does it support?','The app works in French and Arabic, and drivers can write on WhatsApp in Darija.'],
-    ['Do we need to change our batching system?','No. TBOS runs alongside your batching system. We check the connection with you during setup.'],
+    ['Do we need to change our batching system?','No. TBOS runs alongside your batching system without changing it. With Pro, the plant link reads your batches: we check it with you during setup.'],
     ['Who is behind TBOS?','A team that designed and built TBOS in the USA, based on what it lived through at a concrete plant in Morocco. TBOS is published by KASOLIVING SARL, in Rabat.']
   ]
 };

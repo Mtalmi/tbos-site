@@ -8,7 +8,7 @@
   tenant: 'Centrale démo, Rabat',
   seo: {
     title: 'Logiciel centrale à béton au Maroc, BL, factures, impayés | TBOS',
-    description: 'Logiciel de gestion pour centrales à béton au Maroc : chaque BL facturé, chaque impayé relancé sur WhatsApp, silos et trésorerie au même endroit.'
+    description: 'Logiciel de gestion pour centrales à béton au Maroc : chaque BL facturé, chaque impayé relancé sur WhatsApp, silos et encaissements au même endroit.'
   },
   hero: {
     /* Three encodes of the same 10 s loop: phones get the portrait crop, big screens the 1080p file. */
@@ -78,7 +78,7 @@
     ['Combien de temps pour démarrer ?','Une journée pour le paramétrage et la formation de votre équipe. La liste « Mise en route » et le mode formation vous accompagnent ensuite.'],
     ['Où sont hébergées nos données ?','Vos données sont hébergées à Paris, en France. Elles restent confidentielles et vous pouvez les exporter à tout moment.'],
     ['Est-ce disponible en arabe ?','Oui. L\'interface existe en français et en arabe, et les chauffeurs peuvent écrire sur WhatsApp en darija.'],
-    ['Faut-il changer notre système de dosage ?','Non. TBOS travaille à côté de votre système de dosage. Nous vérifions la connexion avec vous pendant la mise en place.'],
+    ['Faut-il changer notre système de dosage ?','Non. TBOS travaille à côté de votre système de dosage, sans le modifier. Avec Pro, la liaison centrale lit vos gâchées : nous la vérifions avec vous pendant la mise en place.'],
     ['Qui est derrière TBOS ?','Une équipe qui a conçu et développé TBOS aux USA, à partir de ce qu\'elle a vécu dans une centrale à béton au Maroc. TBOS est édité par KASOLIVING SARL, à Rabat.']
   ]
 };
