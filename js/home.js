@@ -20,26 +20,30 @@ const UI = {
         hi: 'Bonjour, je souhaite être rappelé au sujet de TBOS.', hiFond: 'Bonjour, je souhaite réserver une place Centrale Fondatrice TBOS.',
         n: 'Nom', t: 'Téléphone', s: 'Société', v: 'Ville',
         blocked: u => `Votre navigateur a bloqué WhatsApp. <a href="${u}" target="_blank" rel="noopener">Ouvrir WhatsApp avec votre demande</a>, puis envoyez le message.`,
-        sent: 'Merci ! WhatsApp s\'ouvre avec votre demande : envoyez le message et l\'équipe vous rappelle sous 24 h ouvrées.', tenant: 'Centrale démo' },
+        sent: 'Merci ! WhatsApp s\'ouvre avec votre demande : envoyez le message et l\'équipe vous rappelle sous 24 h ouvrées.', tenant: 'Centrale démo',
+        mailSent: 'Merci ! Votre messagerie s\'ouvre avec votre demande pour contact@tbos.pro : envoyez le message et l\'équipe vous rappelle sous 24 h ouvrées.' },
   en: { num: 'en-US', play: 'Play', pause: 'Pause', pauseL: 'Pause the video and animations', playL: 'Play the video and animations',
         hi: 'Hello, I would like a call back about TBOS.', hiFond: 'Hello, I would like to reserve a TBOS Founding Plant place.',
         n: 'Name', t: 'Phone', s: 'Company', v: 'City',
         blocked: u => `Your browser blocked WhatsApp. <a href="${u}" target="_blank" rel="noopener">Open WhatsApp with your request</a>, then send the message.`,
-        sent: 'Thank you! WhatsApp is opening with your request: send the message and the team will call you back within one working day.', tenant: 'Demo plant' },
+        sent: 'Thank you! WhatsApp is opening with your request: send the message and the team will call you back within one working day.', tenant: 'Demo plant',
+        mailSent: 'Thank you! Your email app is opening with your request to contact@tbos.pro: send it and the team will call you back within one working day.' },
   ar: { num: 'fr-FR', play: 'تشغيل', pause: 'إيقاف', pauseL: 'إيقاف الفيديو والحركات مؤقتًا', playL: 'تشغيل الفيديو والحركات',
         hi: 'السلام عليكم، أود أن تتصلوا بي بخصوص TBOS.', hiFond: 'السلام عليكم، أود حجز مكان ضمن المحطات المؤسِّسة لـ TBOS.',
         n: 'الاسم', t: 'الهاتف', s: 'الشركة', v: 'المدينة',
         blocked: u => `منع متصفحك فتح واتساب. <a href="${u}" target="_blank" rel="noopener">افتح واتساب مع طلبك</a>، ثم أرسل الرسالة.`,
-        sent: 'شكرًا! يُفتح واتساب مع طلبك: أرسل الرسالة وسيتصل بك الفريق خلال يوم عمل.', tenant: 'محطة تجريبية' }
+        sent: 'شكرًا! يُفتح واتساب مع طلبك: أرسل الرسالة وسيتصل بك الفريق خلال يوم عمل.', tenant: 'محطة تجريبية',
+        mailSent: 'شكرًا! يُفتح بريدك الإلكتروني مع طلبك إلى contact@tbos.pro: أرسل الرسالة وسيتصل بك الفريق خلال يوم عمل.' }
 };
 const T = UI[LANG] || UI.fr;
 
 /* Where the app lives, and the sales line. Shared by every sector. */
 const APP = 'https://app.tbos.pro';
-const PHONE = { wa: '212769481659', tel: '+212769481659', label: '+212 769 481 659' }; // TBOS sales line (WhatsApp Business not registered on it yet)
+// 18/12 (Max): the old line belonged to another business; no TBOS phone yet. Set wa/tel/label once the TBOS line exists.
+const PHONE = { wa: '', tel: '', label: '' };
 const LINKS = { demo: APP + '/demo', login: APP + '/auth', signup: APP + '/signup' };
 $$('[data-link]').forEach(a => { const u = LINKS[a.dataset.link]; if (u) a.href = u; });
-$$('a.tel').forEach(a => { a.href = 'tel:' + PHONE.tel; if (/\d/.test(a.textContent)) a.textContent = PHONE.label; });
+$$('a.tel').forEach(a => { if (!PHONE.tel) { a.remove(); return; } a.href = 'tel:' + PHONE.tel; if (/\d/.test(a.textContent)) a.textContent = PHONE.label; });
 
 const ALL = window.TBOS_SECTORS || {};
 const want = new URLSearchParams(location.search).get('secteur') || DOC.dataset.sector || 'beton';
@@ -329,6 +333,10 @@ form.addEventListener('submit', e => {
   const msg = [intent === 'fond' ? T.hiFond : T.hi,
     T.n + sep + g('n'), T.t + sep + g('t'),
     g('s') && T.s + sep + g('s'), g('v') && T.v + sep + g('v')].filter(Boolean).join('\n');
+  if (!PHONE.wa) { // no TBOS WhatsApp yet: the request goes by email to contact@tbos.pro
+    location.href = 'mailto:contact@tbos.pro?subject=' + encodeURIComponent(T.hi) + '&body=' + encodeURIComponent(msg);
+    ok.textContent = T.mailSent; return;
+  }
   const url = 'https://wa.me/' + PHONE.wa + '?text=' + encodeURIComponent(msg);
   const w = window.open(url, '_blank'); if (w) w.opener = null;
   ok.innerHTML = w === null ? T.blocked(url) : T.sent;
