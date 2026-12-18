@@ -4,7 +4,7 @@
   tenant: 'Demo plant, Rabat',
   seo: {
     title: 'Concrete plant software in Morocco: deliveries, invoices, late payments | TBOS',
-    description: 'Management software for ready-mix concrete plants in Morocco: every delivery invoiced, every late payment chased on WhatsApp, silos and cash in one place.'
+    description: 'Management software for ready-mix concrete plants in Morocco: every delivery invoiced, every late payment chased on WhatsApp, silos and payments in one place.'
   },
   hero: {
     video: { portrait: '/media/hero-portrait.mp4', std: '/media/hero-720.mp4', wide: '/media/hero-1080.mp4' },
@@ -66,11 +66,14 @@
      rows:[['Cement 1',64,0],['Cement 2',18,1],['Sand 0/4',72,0],['Gravel 8/15',55,0]],unit:' %',src:['Today\'s stock','7-day consumption']}
   ],
   faq: [
-    ['How much does it cost?','Founding Plants pay 990 MAD per month for the first year. After that, Essentiel is 1,990 MAD per month and Pro is 4,990 MAD per month, excluding VAT. Groupe is quoted on request.'],
+    ['How much does it cost?','Essentiel is 1,990 MAD per month, Pro 4,990 MAD, excluding VAT, per plant with unlimited users. Groupe is quoted on request. The first 5 Founding Plants pay 799 MAD (Essentiel) or 1,200 MAD (Pro): price fixed for 3 years, no commitment, guided setup included. Each purchase order states the exact agreed price. Annual billing gives 2 months free, except with the founding offer.'],
+    ['What if it breaks my operation?','We never switch off your current method. TBOS runs alongside it until you are comfortable, and we set it up with you on your real data. If you stop it, your operation runs exactly as before.'],
+    ['My team won\'t use it.','That is why the setup is guided: we train your team on site, on your own deliveries (included for Founding Plants). It is in French and Arabic, on the phone. We start with the delivery note and add the rest once it has become a habit.'],
+    ['We already run on Excel and WhatsApp.','That works until the day a delivery note goes missing or a customer disputes a volume. TBOS keeps it simple, but everything is connected: a delivery entered once becomes the invoice, the cash position and the proof.'],
     ['How long does it take to get started?','One day to set up and train your team. The "Getting started" checklist and training mode guide you after that.'],
     ['Where is our data hosted?','Your data is hosted in Paris, France. It stays confidential and you can export it at any time.'],
     ['Which languages does it support?','The app works in French and Arabic, and drivers can write on WhatsApp in Darija.'],
-    ['Do we need to change our batching system?','No. TBOS runs alongside your batching system. We check the connection with you during setup.'],
+    ['Do we need to change our batching system?','No. TBOS runs alongside your batching system without changing it. With Pro, the plant link reads your batches: we check it with you during setup.'],
     ['Who is behind TBOS?','A team that designed and built TBOS in the USA, based on what it lived through at a concrete plant in Morocco. TBOS is published by KASOLIVING SARL, in Rabat.']
   ]
 };

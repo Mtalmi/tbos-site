@@ -1,0 +1,4 @@
+# The order form and the app's terms cite tbos.pro/legal/...: the signed text lives in the app.
+# 302 until the lawyer decides where the legal pages live for good.
+/legal          https://app.tbos.pro/legal          302
+/legal/*        https://app.tbos.pro/legal/:splat   302

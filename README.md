@@ -8,7 +8,7 @@ Static homepage, no build step. Open `index.html` through any static server.
 - `sectors/<id>.js`: everything sector-specific (SEO, hero video and copy, status steps, tour chapters, "Demandez à TBOS" demo, FAQ).
 - `media/`: hero videos (portrait for phones, 720p, 1080p), posters and chapter photos in WebP (640 and 1024 wide).
 - `fonts/`: self-hosted Archivo and IBM Plex (no Google calls, SIL OFL).
-- `_headers`, `robots.txt`, `sitemap.xml`, `404.html`, legal pages: Cloudflare Pages launch files.
+- `_redirects` (/legal/* to the app), `_headers`, `robots.txt`, `sitemap.xml`, `404.html`, legal pages: Cloudflare Pages launch files.
 
 The edition is chosen by `?secteur=<id>`, then `<html data-sector="...">`, then `beton`.
 To add a sector: copy `sectors/beton.js`, change its content and media, and add a `<script>` tag for it in `index.html`.
