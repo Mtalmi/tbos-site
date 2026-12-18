@@ -95,7 +95,7 @@ ROWS = [
  ("<li>Aucun prélèvement d'abonnement pendant les 14 premiers jours</li>", "<li>No subscription charge for the first 14 days</li>", "<li>لا اقتطاع للاشتراك خلال الأيام الـ14 الأولى</li>"),
  ("<li><span>Prix fondateur bloqué 3 ans, sans engagement (<a href=\"https://app.tbos.pro/legal/tos\" style=\"color:inherit;text-decoration:underline\">conditions</a>)</span></li>", "<li><span>Founding price fixed for 3 years, no commitment (<a href=\"https://app.tbos.pro/legal/tos\" style=\"color:inherit;text-decoration:underline\">terms</a>)</span></li>", "<li><span>سعر المؤسِّسين ثابت لمدة 3 سنوات، دون التزام (<a href=\"https://app.tbos.pro/legal/tos\" style=\"color:inherit;text-decoration:underline\">الشروط</a>)</span></li>"),
  ("<li>Par centrale, utilisateurs illimités</li>", "<li>Per plant, unlimited users</li>", "<li>لكل محطة، مستخدمون بلا حدود</li>"),
- ("<span>5 places, jusqu'au 31 janvier 2027</span>", "<span>5 places, until 31 January 2027</span>", "<span>5 أماكن، إلى غاية 31 يناير 2027</span>"),
+ ("<span>Offre réservée aux 5 premières centrales</span>", "<span>Offer reserved for the first 5 plants</span>", "<span>عرض مخصص لأول 5 محطات</span>"),
  ("Réserver ma place", "Reserve my place", "احجز مكاني"),
  ("<h3>Essentiel</h3><p>Vendre, livrer et encaisser.</p></div><div class=\"pr\">1 990 MAD<small>HT par mois · par centrale, utilisateurs illimités</small><em>Fondateur : 799 MAD, soit −60 %</em>",
   "<h3>Essentiel</h3><p>Sell, deliver and get paid.</p></div><div class=\"pr\">1,990 MAD<small>per month excl. VAT · per plant, unlimited users</small><em>Founding: 799 MAD, 60% off</em>",
