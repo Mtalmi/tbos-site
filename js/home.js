@@ -36,7 +36,7 @@ const T = UI[LANG] || UI.fr;
 
 /* Where the app lives, and the sales line. Shared by every sector. */
 const APP = 'https://app.tbos.pro';
-const PHONE = { wa: '18085974138', tel: '+18085974138', label: '+1 808 597 4138' }; // temporary: Max's line until the TBOS sales number is ready
+const PHONE = { wa: '212769481659', tel: '+212769481659', label: '+212 769 481 659' }; // TBOS sales line (WhatsApp Business not registered on it yet)
 const LINKS = { demo: APP + '/demo', login: APP + '/auth', signup: APP + '/signup' };
 $$('[data-link]').forEach(a => { const u = LINKS[a.dataset.link]; if (u) a.href = u; });
 $$('a.tel').forEach(a => { a.href = 'tel:' + PHONE.tel; if (/\d/.test(a.textContent)) a.textContent = PHONE.label; });
