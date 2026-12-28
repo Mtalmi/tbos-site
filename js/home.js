@@ -17,19 +17,19 @@ const later = (fn, ms) => setTimeout(fn, ms);
 const LANG = (DOC.lang || 'fr').slice(0, 2);
 const UI = {
   fr: { num: 'fr-FR', play: 'Lecture', pause: 'Pause', pauseL: 'Mettre en pause la vidéo et les animations', playL: 'Relancer la vidéo et les animations',
-        hi: 'Bonjour, je souhaite être rappelé au sujet de TBOS.', hiFond: 'Bonjour, je souhaite réserver une place Centrale Fondatrice TBOS.',
+        hi: 'Bonjour, je souhaite être rappelé au sujet de TBOS.',
         n: 'Nom', t: 'Téléphone', s: 'Société', v: 'Ville',
         blocked: u => `Votre navigateur a bloqué WhatsApp. <a href="${u}" target="_blank" rel="noopener">Ouvrir WhatsApp avec votre demande</a>, puis envoyez le message.`,
         sent: 'Merci ! WhatsApp s\'ouvre avec votre demande : envoyez le message et l\'équipe vous rappelle sous 24 h ouvrées.', tenant: 'Centrale démo',
         mailSent: 'Merci ! Votre messagerie s\'ouvre avec votre demande pour contact@tbos.pro : envoyez le message et l\'équipe vous rappelle sous 24 h ouvrées.' },
   en: { num: 'en-US', play: 'Play', pause: 'Pause', pauseL: 'Pause the video and animations', playL: 'Play the video and animations',
-        hi: 'Hello, I would like a call back about TBOS.', hiFond: 'Hello, I would like to reserve a TBOS Founding Plant place.',
+        hi: 'Hello, I would like a call back about TBOS.',
         n: 'Name', t: 'Phone', s: 'Company', v: 'City',
         blocked: u => `Your browser blocked WhatsApp. <a href="${u}" target="_blank" rel="noopener">Open WhatsApp with your request</a>, then send the message.`,
         sent: 'Thank you! WhatsApp is opening with your request: send the message and the team will call you back within one working day.', tenant: 'Demo plant',
         mailSent: 'Thank you! Your email app is opening with your request to contact@tbos.pro: send it and the team will call you back within one working day.' },
   ar: { num: 'fr-FR', play: 'تشغيل', pause: 'إيقاف', pauseL: 'إيقاف الفيديو والحركات مؤقتًا', playL: 'تشغيل الفيديو والحركات',
-        hi: 'السلام عليكم، أود أن تتصلوا بي بخصوص TBOS.', hiFond: 'السلام عليكم، أود حجز مكان ضمن المحطات المؤسِّسة لـ TBOS.',
+        hi: 'السلام عليكم، أود أن تتصلوا بي بخصوص TBOS.',
         n: 'الاسم', t: 'الهاتف', s: 'الشركة', v: 'المدينة',
         blocked: u => `منع متصفحك فتح واتساب. <a href="${u}" target="_blank" rel="noopener">افتح واتساب مع طلبك</a>، ثم أرسل الرسالة.`,
         sent: 'شكرًا! يُفتح واتساب مع طلبك: أرسل الرسالة وسيتصل بك الفريق خلال يوم عمل.', tenant: 'محطة تجريبية',
@@ -318,8 +318,6 @@ if (three) {
 }
 
 /* ---------- callback form: opens WhatsApp to the sales line with the request filled in ---------- */
-let intent = 'call';
-$$('[data-msg="fond"]').forEach(a => a.addEventListener('click', () => { intent = 'fond'; }));
 const form = $('#rappel'), ok = $('#ok');
 const fields = { n: [form.elements.n, $('#e-n'), v => v.length > 1], t: [form.elements.t, $('#e-t'), v => (v.match(/\d/g) || []).length >= 8] };
 Object.values(fields).forEach(([inp, msg, test]) => inp.addEventListener('input', () => { if (test(inp.value.trim())) { inp.removeAttribute('aria-invalid'); msg.hidden = true; } }));
@@ -330,7 +328,7 @@ form.addEventListener('submit', e => {
   Object.values(fields).forEach(([inp, msg, test]) => { const bad = !test(inp.value.trim()); bad ? inp.setAttribute('aria-invalid','true') : inp.removeAttribute('aria-invalid'); msg.hidden = !bad; if (bad && !first) first = inp; });
   if (first) { first.focus(); ok.textContent = ''; return; }
   const sep = LANG === 'fr' ? ' : ' : ': ';
-  const msg = [intent === 'fond' ? T.hiFond : T.hi,
+  const msg = [T.hi,
     T.n + sep + g('n'), T.t + sep + g('t'),
     g('s') && T.s + sep + g('s'), g('v') && T.v + sep + g('v')].filter(Boolean).join('\n');
   if (!PHONE.wa) { // no TBOS WhatsApp yet: the request goes by email to contact@tbos.pro
